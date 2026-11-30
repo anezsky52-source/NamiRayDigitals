@@ -48,7 +48,7 @@ async function showMenu(chatId, env, firstName = "Creator") {
 
 async function askFeature(chatId, feature, env) {
   const name = FEATURES[feature] || "Produksi AI";
-  const message = `✨ MODE: ${name}\n\nKirim ide, cerita, atau deskripsi yang ingin kamu produksi dengan membalas pesan ini (gunakan fitur Reply).\n\nMinami akan menyusun konsep dan prompt produksi. Untuk menjaga konsistensi, sertakan detail karakter atau referensi yang sudah kamu miliki.\n\nCatatan: versi awal membuat naskah/prompt. Rendering gambar, suara, dan video langsung akan ditambahkan setelah mesin generasi gratis yang sesuai tersedia.`;
+  const message = `✨ MODE: ${name}\nKODE FITUR: [NRD:${feature}]\n\nKirim ide, cerita, atau deskripsi yang ingin kamu produksi dengan membalas pesan ini (gunakan fitur Reply).\n\nMinami akan menyusun konsep dan prompt produksi. Untuk menjaga konsistensi, sertakan detail karakter atau referensi yang sudah kamu miliki.\n\nCatatan: versi awal membuat naskah/prompt. Rendering gambar, suara, dan video langsung akan ditambahkan setelah mesin generasi gratis yang sesuai tersedia.`;
   return telegram(env, "sendMessage", {
     chat_id: chatId,
     text: message,
