@@ -1,0 +1,11 @@
+name = "namiraydigitals-telegram-bot"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[observability]
+enabled = true
+
+# Secrets must be added with:
+# npx wrangler secret put TELEGRAM_BOT_TOKEN
+# npx wrangler secret put WEBHOOK_PATH
+# npx wrangler secret put TELEGRAM_WEBHOOK_SECRET
