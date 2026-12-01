@@ -1,0 +1,12 @@
+name = "pijat-terapi-margaasih"
+main = "src/worker.js"
+compatibility_date = "2026-12-02"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pijat-terapi-margaasih"
+database_id = "ISI_DATABASE_ID_DARI_CLOUDFLARE"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
