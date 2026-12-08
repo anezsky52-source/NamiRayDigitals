@@ -85,7 +85,7 @@ async function handle(request, env) {
       return json({ error: "Nama pengirim dan nominal transfer yang valid wajib diisi." }, 400);
     if (payerPhone && !/^[+0-9() -]{8,30}$/.test(payerPhone))
       return json({ error: "Nomor WhatsApp tidak valid." }, 400);
-    if (transferDate && !/^\\d{4}-\\d{2}-\\d{2}$/.test(transferDate))
+    if (transferDate && !/^\d{4}-\d{2}-\d{2}$/.test(transferDate))
       return json({ error: "Tanggal transfer tidak valid." }, 400);
     const id = crypto.randomUUID();
     const paymentCode = "PM-" + Date.now().toString(36).toUpperCase() + "-" + crypto.getRandomValues(new Uint8Array(3)).reduce((s,b)=>s+b.toString(16).padStart(2,"0"),"").toUpperCase();
@@ -142,7 +142,7 @@ async function handle(request, env) {
     const result = await env.DB.prepare(query).bind(...params).all();
     return json({ payments: result.results });
   }
-  const paymentStatusMatch = path.match(/^\\/api\\/admin\\/payments\\/([\\w-]+)\\/status$/);
+  const paymentStatusMatch = path.match(/^\/api\/admin\/payments\/([\w-]+)\/status$/);
   if (request.method === "PATCH" && paymentStatusMatch && user.role === "admin") {
     const body = await request.json().catch(() => ({}));
     if (!["pending","verified","rejected"].includes(body.status))
