@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071225"><title>Admin Pembayaran | Pijat Margaasih</title>
+<style>
+:root{color-scheme:dark;--bg:#061022;--panel:#0d203a;--line:#63eaff55;--cyan:#71f6ff;--violet:#b9a7ff;--muted:#a8bfd1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#19365d 0,transparent 42%),linear-gradient(145deg,#050b19,#09182c);color:#edfaff;font:14px/1.6 system-ui,sans-serif;min-height:100vh}
+.wrap{width:min(1100px,94%);margin:auto;padding:28px 0 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:.1em}.brand small{display:block;color:var(--violet);font-size:10px}
+h1{font-size:clamp(27px,5vw,40px);margin:10px 0 4px}h2{font-size:19px;margin:0 0 14px}
+p{color:var(--muted)}.panel{border:1px solid var(--line);background:linear-gradient(145deg,#102744ed,#09172cf5);border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 18px 55px #0004}
+label{display:block;color:#c5dbea;font-size:12px;font-weight:700;margin:9px 0}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#061326;color:#fff;font:inherit;margin-top:5px}
+button,.btn{border:0;border-radius:999px;padding:11px 17px;background:linear-gradient(110deg,var(--cyan),var(--violet));color:#071225;font:inherit;font-weight:850;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}.secondary{background:#122d49;border:1px solid var(--line);color:#e9fbff}.danger{background:#51263c;color:#fff}.success{background:#164b40;color:#d7fff1}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.filters{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+.hidden{display:none!important}.notice{padding:12px;border:1px solid var(--line);border-radius:10px;color:#cdeefa;background:#071a30;margin:12px 0;overflow-wrap:anywhere}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:left;padding:12px;border-bottom:1px solid #69eaff24;vertical-align:top}th{color:var(--cyan);font-size:11px;letter-spacing:.08em}td{font-size:12px;color:#d7e9f3}
+.pill{display:inline-block;padding:4px 9px;border-radius:999px;background:#223d5b;color:#d7f7ff;font-size:10px;font-weight:800}.pending{background:#594622;color:#ffe9b1}.verified{background:#164b40;color:#baffdf}.rejected{background:#592c3b;color:#ffd0dc}
+.actions{display:flex;gap:7px;flex-wrap:wrap}.actions button{font-size:11px;padding:8px 11px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{padding:15px;border-radius:13px;background:#071a30;border:1px solid #65eaff32}.stat b{display:block;font-size:25px;color:var(--cyan)}.stat span{color:var(--muted);font-size:11px}
+@media(max-width:650px){.grid,.stats,.filters{grid-template-columns:1fr}.panel{padding:15px}.wrap{padding-top:18px}}
+</style></head>
+<body><main class="wrap">
+<header><div class="brand">PIJAT MARGAASIH<small>NAMIRAYDIGITALS PRODUCT · ADMIN</small></div><a class="btn secondary" href="./pijat-margaasih/">Kembali ke Website ↗</a></header>
+<h1>Dashboard Pembayaran</h1><p>Kelola konfirmasi Pembayaran Admin, Komitmen, dan ZIS.</p>
+<section class="panel" id="setup-panel"><h2>Pengaturan koneksi Worker</h2><p>Masukkan URL Worker Cloudflare yang sudah terhubung ke D1. Pengaturan tersimpan di browser perangkat ini.</p><label>URL API Worker<input id="api-url" placeholder="https://nama-worker.nama-akun.workers.dev"></label><button id="save-api">Simpan alamat API</button><div class="notice" id="api-message">Alamat API belum disimpan.</div></section>
+<section class="panel" id="login-panel"><h2>Login Admin</h2><div class="grid"><label>Username<input id="username" autocomplete="username"></label><label>Password<input id="password" type="password" autocomplete="current-password"></label><div style="display:flex;align-items:end"><button id="login" style="width:100%">Masuk Dashboard</button></div></div><div class="notice" id="login-message">Gunakan akun Super Admin yang telah dibuat pada Worker.</div></section>
+<section id="dashboard" class="hidden">
+ <div class="panel"><header><h2>Ringkasan Transaksi</h2><button class="secondary" id="logout">Keluar</button></header><div class="stats"><div class="stat"><b id="count-pending">0</b><span>Menunggu Verifikasi</span></div><div class="stat"><b id="count-verified">0</b><span>Terverifikasi</span></div><div class="stat"><b id="count-rejected">0</b><span>Ditolak</span></div></div></div>
+ <div class="panel"><h2>Daftar Transaksi</h2><div class="filters"><label>Status<select id="filter-status"><option value="">Semua status</option><option value="pending">Menunggu</option><option value="verified">Terverifikasi</option><option value="rejected">Ditolak</option></select></label><label>Kategori<select id="filter-category"><option value="">Semua kategori</option><option>Pembayaran Admin</option><option>Komitmen</option><option>ZIS</option></select></label><button id="refresh" class="secondary">Muat Ulang</button></div><div class="notice" id="list-message">Memuat transaksi...</div><div class="table-wrap"><table><thead><tr><th>KODE / WAKTU</th><th>PENGIRIM</th><th>KATEGORI</th><th>NOMINAL</th><th>REFERENSI / CATATAN</th><th>STATUS / AKSI</th></tr></thead><tbody id="payment-rows"></tbody></table></div></div>
+</section>
+</main>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const apiInput=$('api-url'),apiMsg=$('api-message'),loginMsg=$('login-message'),listMsg=$('list-message');
+ apiInput.value=localStorage.getItem('pm_api_url')||'';
+ function api(){return (localStorage.getItem('pm_api_url')||'').replace(/\/$/,'');}
+ function token(){return sessionStorage.getItem('pm_admin_token')||'';}
+ function authHeaders(){return {'Content-Type':'application/json','Authorization':'Bearer '+token()};}
+ async function request(path,options={}){const response=await fetch(api()+path,{...options,headers:{...authHeaders(),...(options.headers||{})}});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'Permintaan gagal.');return data;}
+ $('save-api').onclick=()=>{let value=apiInput.value.trim().replace(/\/$/,'');if(!/^https:\/\/[a-z0-9.-]+\.workers\.dev$/i.test(value)){apiMsg.textContent='Masukkan URL HTTPS Worker Cloudflare yang valid.';return;}localStorage.setItem('pm_api_url',value);apiMsg.textContent='Alamat API tersimpan pada browser ini.';};
+ $('login').onclick=async()=>{try{if(!api())throw new Error('Simpan URL Worker terlebih dahulu.');$('login').disabled=true;const r=await fetch(api()+'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('username').value.trim(),password:$('password').value})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Login gagal.');sessionStorage.setItem('pm_admin_token',d.token);$('password').value='';loginMsg.textContent='Login berhasil sebagai '+d.user.display_name+'.';$('login-panel').classList.add('hidden');$('setup-panel').classList.add('hidden');$('dashboard').classList.remove('hidden');await load();}catch(e){loginMsg.textContent=e.message;}finally{$('login').disabled=false;}};
+ $('logout').onclick=async()=>{try{await request('/api/logout',{method:'POST'});}catch(e){}sessionStorage.removeItem('pm_admin_token');$('dashboard').classList.add('hidden');$('login-panel').classList.remove('hidden');$('setup-panel').classList.remove('hidden');};
+ function rupiah(n){return new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n||0);}
+ function date(s){if(!s)return '—';return new Date(s).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'});}
+ async function load(){listMsg.textContent='Mengambil data transaksi...';try{const q=new URLSearchParams();if($('filter-status').value)q.set('status',$('filter-status').value);if($('filter-category').value)q.set('category',$('filter-category').value);const data=await request('/api/admin/payments?'+q.toString());const rows=data.payments||[];const all=await request('/api/admin/payments');const allRows=all.payments||[];$('count-pending').textContent=allRows.filter(x=>x.status==='pending').length;$('count-verified').textContent=allRows.filter(x=>x.status==='verified').length;$('count-rejected').textContent=allRows.filter(x=>x.status==='rejected').length;$('payment-rows').innerHTML=rows.map(p=>{const status=p.status||'pending';const name=escapeHtml(p.payer_name);return '<tr><td><b>'+escapeHtml(p.payment_code)+'</b><br>'+date(p.created_at)+'</td><td>'+name+'<br>'+escapeHtml(p.payer_phone||'—')+'</td><td>'+escapeHtml(p.category)+'</td><td><b>'+rupiah(p.amount)+'</b><br>Transfer: '+escapeHtml(p.transfer_date||'—')+'</td><td>'+escapeHtml(p.reference_code||'—')+'<br>'+escapeHtml(p.note||'')+(p.admin_note?'<br>Admin: '+escapeHtml(p.admin_note):'')+'</td><td><span class="pill '+status+'">'+label(status)+'</span><div class="actions" style="margin-top:9px">'+(status!=='verified'?'<button class="success" data-status="verified" data-id="'+p.id+'">Verifikasi</button>':'')+(status!=='rejected'?'<button class="danger" data-status="rejected" data-id="'+p.id+'">Tolak</button>':'')+(status!=='pending'?'<button class="secondary" data-status="pending" data-id="'+p.id+'">Reset</button>':'')+'</div></td></tr>';}).join('');listMsg.textContent=rows.length+' transaksi ditampilkan.';document.querySelectorAll('[data-status]').forEach(b=>b.onclick=()=>changeStatus(b.dataset.id,b.dataset.status));}catch(e){listMsg.textContent=e.message;}}
+ function label(s){return s==='verified'?'Terverifikasi':s==='rejected'?'Ditolak':'Menunggu';}
+ function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ async function changeStatus(id,status){let note='';if(status==='rejected'){note=prompt('Catatan penolakan (opsional):')||'';}else if(status==='verified'){note=prompt('Catatan admin (opsional):')||'';}if(!confirm('Ubah status transaksi menjadi '+label(status)+'?'))return;try{await request('/api/admin/payments/'+encodeURIComponent(id)+'/status',{method:'PATCH',body:JSON.stringify({status,admin_note:note})});await load();}catch(e){listMsg.textContent=e.message;}}
+ $('refresh').onclick=load;$('filter-status').onchange=load;$('filter-category').onchange=load;
+ if(token()&&api()){ $('setup-panel').classList.add('hidden');$('login-panel').classList.add('hidden');$('dashboard').classList.remove('hidden');load().catch(()=>{sessionStorage.removeItem('pm_admin_token');$('dashboard').classList.add('hidden');$('login-panel').classList.remove('hidden');$('setup-panel').classList.remove('hidden');});}
+})();
+</script></body></html>
