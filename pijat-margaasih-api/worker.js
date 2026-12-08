@@ -9,7 +9,7 @@ function json(data, status = 200, origin = ALLOWED_ORIGIN) {
       "content-type": "application/json; charset=utf-8",
       "cache-control": "no-store",
       "access-control-allow-origin": origin,
-      "access-control-allow-methods": "GET,POST,PUT,DELETE,OPTIONS",
+      "access-control-allow-methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS",
       "access-control-allow-headers": "Content-Type, Authorization",
       "vary": "Origin"
     }
@@ -69,6 +69,31 @@ async function handle(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
   if (!env.DB) return json({ error: "Database belum terhubung." }, 503);
+  // Public payment submission: no login required for customers.
+  if (request.method === "POST" && path === "/api/payments") {
+    const body = await request.json().catch(() => ({}));
+    const category = String(body.category || "").trim();
+    const payerName = String(body.payer_name || "").trim().slice(0, 100);
+    const payerPhone = String(body.payer_phone || "").trim().slice(0, 30);
+    const amount = Number(body.amount);
+    const transferDate = String(body.transfer_date || "").trim();
+    const reference = String(body.reference_code || "").trim().slice(0, 100);
+    const note = String(body.note || "").trim().slice(0, 500);
+    if (!["Pembayaran Admin", "Komitmen", "ZIS"].includes(category))
+      return json({ error: "Kategori pembayaran tidak valid." }, 400);
+    if (payerName.length < 2 || !Number.isSafeInteger(amount) || amount < 1000 || amount > 1000000000)
+      return json({ error: "Nama pengirim dan nominal transfer yang valid wajib diisi." }, 400);
+    if (payerPhone && !/^[+0-9() -]{8,30}$/.test(payerPhone))
+      return json({ error: "Nomor WhatsApp tidak valid." }, 400);
+    if (transferDate && !/^\\d{4}-\\d{2}-\\d{2}$/.test(transferDate))
+      return json({ error: "Tanggal transfer tidak valid." }, 400);
+    const id = crypto.randomUUID();
+    const paymentCode = "PM-" + Date.now().toString(36).toUpperCase() + "-" + crypto.getRandomValues(new Uint8Array(3)).reduce((s,b)=>s+b.toString(16).padStart(2,"0"),"").toUpperCase();
+    await env.DB.prepare("INSERT INTO payment_transactions (id,payment_code,category,payer_name,payer_phone,amount,transfer_date,reference_code,note) VALUES (?,?,?,?,?,?,?,?,?)")
+      .bind(id,paymentCode,category,payerName,payerPhone || null,amount,transferDate || null,reference || null,note || null).run();
+    await audit(env.DB, null, "payment_submitted", "payment", id);
+    return json({ success: true, id, payment_code: paymentCode, status: "pending", message: "Konfirmasi pembayaran berhasil dicatat. Simpan kode transaksi Anda." }, 201);
+  }
   if (request.method === "POST" && path === "/api/setup-admin") {
     if (!env.INITIAL_ADMIN_SETUP_KEY || request.headers.get("X-Setup-Key") !== env.INITIAL_ADMIN_SETUP_KEY)
       return json({ error: "Kunci setup tidak valid." }, 403);
@@ -105,6 +130,29 @@ async function handle(request, env) {
     await env.DB.prepare("DELETE FROM sessions WHERE token_hash=?").bind(await sha256(token)).run();
     await audit(env.DB, user.id, "logout", "session", null);
     return json({ success: true });
+  }
+  if (path === "/api/admin/payments" && user.role === "admin" && request.method === "GET") {
+    const status = url.searchParams.get("status") || "";
+    const category = url.searchParams.get("category") || "";
+    let query = "SELECT p.*,u.display_name AS reviewer_name FROM payment_transactions p LEFT JOIN users u ON u.id=p.reviewed_by_user_id WHERE 1=1";
+    const params = [];
+    if (["pending","verified","rejected"].includes(status)) { query += " AND p.status=?"; params.push(status); }
+    if (["Pembayaran Admin","Komitmen","ZIS"].includes(category)) { query += " AND p.category=?"; params.push(category); }
+    query += " ORDER BY CASE p.status WHEN 'pending' THEN 0 WHEN 'verified' THEN 1 ELSE 2 END, p.created_at DESC LIMIT 500";
+    const result = await env.DB.prepare(query).bind(...params).all();
+    return json({ payments: result.results });
+  }
+  const paymentStatusMatch = path.match(/^\\/api\\/admin\\/payments\\/([\\w-]+)\\/status$/);
+  if (request.method === "PATCH" && paymentStatusMatch && user.role === "admin") {
+    const body = await request.json().catch(() => ({}));
+    if (!["pending","verified","rejected"].includes(body.status))
+      return json({ error: "Status harus pending, verified, atau rejected." }, 400);
+    const payment = await env.DB.prepare("SELECT id FROM payment_transactions WHERE id=?").bind(paymentStatusMatch[1]).first();
+    if (!payment) return json({ error: "Transaksi tidak ditemukan." }, 404);
+    await env.DB.prepare("UPDATE payment_transactions SET status=?,admin_note=?,reviewed_by_user_id=?,updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=?")
+      .bind(body.status,String(body.admin_note || "").trim().slice(0,500) || null,user.id,payment.id).run();
+    await audit(env.DB, user.id, "payment_status_" + body.status, "payment", payment.id);
+    return json({ success: true, status: body.status });
   }
   if (path === "/api/admin/users" && user.role === "admin") {
     if (request.method === "GET") {
