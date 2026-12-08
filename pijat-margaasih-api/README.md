@@ -34,3 +34,29 @@ Simpan token yang diterima di sessionStorage browser dan kirim sebagai Authoriza
 - Admin dapat membaca seluruh pasien, mengelola akun terapis, menonaktifkan akun, reset password, dan melihat audit.
 - Jangan pernah memasukkan password atau secret ke GitHub.
 - Implementasi ini adalah fondasi backend. UI login/dashboard pada website perlu dihubungkan setelah Worker dan D1 aktif, dan perlu pengujian keamanan sebelum dipakai untuk data pasien nyata.
+
+
+## Modul Pembayaran (Admin, Komitmen, ZIS)
+
+Modul pembayaran menambahkan:
+- POST /api/payments: pelanggan mengirim konfirmasi transfer tanpa login.
+- GET /api/admin/payments: Super Admin melihat transaksi (token login wajib).
+- PATCH /api/admin/payments/{id}/status: Super Admin mengubah status menjadi pending, verified, atau rejected.
+- Setiap perubahan dicatat ke audit_logs.
+- Frontend: formulir konfirmasi pada modal Pembayaran dan dashboard di /pembayaran-admin.html.
+
+### Penerapan database dan Worker
+1. Buka Cloudflare Dashboard → Workers & Pages → Worker API Pijat Margaasih → Edit Code.
+2. Ganti seluruh kode Worker dengan isi file worker.js dari folder ini, lalu Deploy.
+3. Buka D1 database yang sudah terhubung pada binding DB. Jangan membuat database baru.
+4. Masuk tab Console dan jalankan seluruh isi payments-migration.sql satu kali.
+5. Pastikan tabel payment_transactions sudah muncul. Jangan menjalankan migrasi berulang kali jika sudah berhasil; perintah CREATE TABLE IF NOT EXISTS aman, tetapi indeks juga akan tetap ada.
+6. Buka https://anezsky52-source.github.io/NamiRayDigitals/pembayaran-admin.html, masukkan URL Worker yang benar, simpan, lalu login memakai akun Super Admin yang sudah ada.
+7. Pada website, buka menu Pembayaran, pilih kategori, isi nama pengirim dan nominal, lalu kirim konfirmasi. Transaksi akan masuk ke dashboard dengan status Menunggu Verifikasi.
+
+### Catatan operasional
+- Nama bank dan rekening tetap SeaBank atas nama Ahmad Sopian sesuai informasi yang diberikan pemilik website.
+- Sistem ini mencatat konfirmasi transfer; sistem tidak membaca mutasi bank dan tidak memverifikasi transfer otomatis. Admin wajib mencocokkan mutasi rekening sebelum memilih Terverifikasi.
+- Bukti transfer dapat diminta/dikirimkan secara terpisah melalui WhatsApp Admin. Jangan meminta PIN, OTP, atau kata sandi bank.
+- URL Worker disimpan di localStorage browser pada domain GitHub Pages; masukkan sekali pada dashboard admin.
+- Tetap menggunakan Cloudflare Workers dan D1 free tier selama pemakaian berada dalam batas kuota gratis Cloudflare. Tidak ada payment gateway berbayar yang ditambahkan.
