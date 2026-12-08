@@ -334,6 +334,16 @@ html body main section#faq.faq-section .faq details p{color:#e5f0fa!important}
 @media(max-width:520px){.payment-dialog{padding:21px 16px;border-radius:18px}.payment-options{grid-template-columns:1fr}.payment-choice{min-height:58px;text-align:left;display:flex;align-items:center;gap:12px}.payment-choice span{display:inline;margin:0;font-size:21px}.payment-account{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.payment-overlay,.payment-dialog{scroll-behavior:auto}}
 
+
+.payment-form{margin-top:16px;padding:16px;border:1px solid #71f6ff38;border-radius:15px;background:#091a30}
+.payment-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.payment-form label{display:block;color:#b9d5e5;font-size:11px;font-weight:750}
+.payment-form .wide{grid-column:1/-1}
+.payment-form input,.payment-form textarea{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1px solid #6feaff55;border-radius:10px;background:#061326;color:#f2fbff;font:inherit;font-size:13px;outline:none}
+.payment-form input:focus,.payment-form textarea:focus{border-color:#a99aff;box-shadow:0 0 0 3px #a99aff22}
+.payment-form input::placeholder,.payment-form textarea::placeholder{color:#7897aa}
+.payment-form .payment-confirm{width:100%;margin-top:14px}
+@media(max-width:520px){.payment-form-grid{grid-template-columns:1fr}.payment-form .wide{grid-column:auto}}
 </style>
 
 <script type="application/ld+json">
@@ -378,7 +388,21 @@ html body main section#faq.faq-section .faq details p{color:#e5f0fa!important}
     <button class="payment-copy" type="button" id="payment-copy">▢ Salin nomor rekening</button>
    </div>
    <a class="payment-confirm" id="payment-confirm" href="https://wa.me/6282351544154?text=Halo%20Admin%20Pijat%20Margaasih%2C%20saya%20ingin%20konfirmasi%20Pembayaran%20Admin." target="_blank" rel="noopener">Konfirmasi melalui WhatsApp ↗</a>
-   <p class="payment-note">Pastikan nama penerima rekening sesuai sebelum melakukan transfer. Setelah transfer, kirim konfirmasi kepada Admin melalui WhatsApp.</p>
+   <p class="payment-note">Pastikan nama penerima rekening sesuai sebelum melakukan transfer. Setelah transfer, isi formulir konfirmasi di bawah ini.</p>
+  <form id="payment-submit-form" class="payment-form">
+   <div class="payment-form-grid">
+    <label>Nama pengirim<input name="payer_name" required minlength="2" maxlength="100" autocomplete="name" placeholder="Nama sesuai rekening"></label>
+    <label>Nomor WhatsApp<input name="payer_phone" inputmode="tel" maxlength="30" placeholder="08xxxxxxxxxx"></label>
+    <label>Nominal transfer (Rp)<input name="amount" type="number" min="1000" max="1000000000" step="1000" required placeholder="Contoh: 100000"></label>
+    <label>Tanggal transfer<input name="transfer_date" type="date"></label>
+    <label class="wide">Nomor referensi / berita transfer (opsional)<input name="reference_code" maxlength="100" placeholder="Nomor referensi dari aplikasi bank"></label>
+    <label class="wide">Catatan (opsional)<textarea name="note" rows="2" maxlength="500" placeholder="Keterangan tambahan"></textarea></label>
+   </div>
+   <button class="payment-confirm" type="submit" id="payment-submit">Kirim konfirmasi pembayaran ↗</button>
+   <p id="payment-submit-result" class="payment-note" aria-live="polite">Isi data setelah melakukan transfer. Status awal akan tercatat sebagai Menunggu Verifikasi.</p>
+  </form>
+  <p class="payment-note">Bukti transfer dapat dikirimkan melalui WhatsApp Admin setelah formulir dikirim. Jangan mengirim PIN, OTP, atau kata sandi perbankan.</p>
+   <p class="payment-note"><a href="../pembayaran-admin.html" style="color:#8af6ff;text-decoration:underline">Area Admin · Kelola transaksi</a></p>
   </div>
  </section>
 </div>
@@ -464,5 +488,32 @@ html body main section#faq.faq-section .faq details p{color:#e5f0fa!important}
 })();
 </script>
 
+
+<script>
+(function(){
+ const form=document.getElementById('payment-submit-form');
+ if(!form)return;
+ const result=document.getElementById('payment-submit-result');
+ const submit=document.getElementById('payment-submit');
+ const kindTitle=document.getElementById('payment-kind-title');
+ form.addEventListener('submit',async function(event){
+  event.preventDefault();
+  const api=(localStorage.getItem('pm_api_url')||'').replace(/\\/$/,'');
+  if(!api){result.textContent='API belum dikonfigurasi. Buka Area Admin untuk menyimpan alamat Worker Cloudflare terlebih dahulu.';return;}
+  const data=Object.fromEntries(new FormData(form).entries());
+  data.category=kindTitle.textContent;
+  data.amount=Number(data.amount);
+  submit.disabled=true;submit.textContent='Mengirim...';result.textContent='Sedang menyimpan konfirmasi pembayaran...';
+  try{
+   const response=await fetch(api+'/api/payments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+   const payload=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(payload.error||'Konfirmasi belum berhasil dikirim.');
+   result.textContent='Berhasil dicatat. Kode transaksi: '+payload.payment_code+'. Status: Menunggu Verifikasi. Simpan kode ini.';
+   form.reset();
+  }catch(error){result.textContent=error.message+' Periksa koneksi internet atau alamat API.';}
+  finally{submit.disabled=false;submit.textContent='Kirim konfirmasi pembayaran ↗';}
+ });
+})();
+</script>
 </body>
 </html>
