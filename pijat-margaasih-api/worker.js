@@ -62,7 +62,7 @@ async function handle(request, env) {
   if (origin !== ALLOWED_ORIGIN) return json({ error: "Origin tidak diizinkan." }, 403, ALLOWED_ORIGIN);
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: {
     "access-control-allow-origin": ALLOWED_ORIGIN,
-    "access-control-allow-methods": "GET,POST,PUT,DELETE,OPTIONS",
+    "access-control-allow-methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS",
     "access-control-allow-headers": "Content-Type, Authorization",
     "vary": "Origin"
   }});
