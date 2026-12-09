@@ -63,7 +63,7 @@ export default {
     const u=await env.DB.prepare("SELECT * FROM pm_users WHERE username=? COLLATE NOCASE AND active=1").bind(username).first();
     if(!u||!await verifyPassword(password,u.password_hash))return json({error:"Username atau password salah."},401,headers);
     const token=id("pm");const tokenHash=await digest(token);
-    await env.DB.prepare("INSERT INTO pm_sessions(token_hash,user_id,expires_at) VALUES(?,?,datetime('now','+12 hours'))").bind(tokenHash,u.id).run();
+    await env.DB.prepare("INSERT INTO pm_sessions(token_hash,user_id,expires_at) VALUES(?,?,strftime('%Y-%m-%dT%H:%M:%fZ','now','+12 hours'))").bind(tokenHash,u.id).run();
     return json({token,user:{id:u.id,username:u.username,display_name:u.display_name,role:u.role,must_change_password:!!u.must_change_password}},200,headers);
    }
    const user=await auth(req,env);
