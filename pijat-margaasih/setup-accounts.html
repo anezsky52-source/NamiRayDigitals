@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inisialisasi Akun - Pijat Margaasih</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#07111f;color:#e8f2ff;font:16px system-ui,sans-serif;padding:24px}.wrap{max-width:760px;margin:30px auto;background:#101f32;border:1px solid #29435f;border-radius:18px;padding:24px}h1{margin-top:0;font-size:24px}p{color:#b7c9dc;line-height:1.55}label{display:block;margin:18px 0 8px;font-weight:650}input{width:100%;padding:14px;border-radius:10px;border:1px solid #45617f;background:#081522;color:white;font-size:16px}button{border:0;border-radius:10px;padding:13px 18px;margin:16px 8px 0 0;background:#1686d9;color:white;font-weight:700;font-size:15px}button:disabled{opacity:.5}#status{margin-top:18px;white-space:pre-wrap}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{text-align:left;padding:10px;border-bottom:1px solid #29435f;overflow-wrap:anywhere}th{color:#8dcfff}small{color:#f4c879}.hidden{display:none}.danger{color:#ffcc8a}
+</style>
+</head>
+<body><main class="wrap">
+<h1>Inisialisasi 9 Akun Pijat Margaasih</h1>
+<p>Halaman ini membuat password sementara unik untuk 1 admin dan 8 terapis, lalu mengirim hash password ke Worker. Password hanya ditampilkan setelah proses berhasil. Simpan hasilnya sebelum menutup halaman.</p>
+<label for="secret">PM_SETUP_SECRET</label>
+<input id="secret" type="password" autocomplete="off" placeholder="Masukkan nilai secret dari Cloudflare">
+<button id="run">Buat dan aktifkan 9 password</button>
+<div id="status" role="status"></div>
+<section id="result" class="hidden">
+<p class="danger"><strong>PENTING:</strong> Simpan daftar ini sekarang. Password hanya ditampilkan satu kali. Semua pengguna wajib mengganti password setelah login pertama.</p>
+<table><thead><tr><th>Username</th><th>Password sementara</th></tr></thead><tbody id="rows"></tbody></table>
+<button id="copy">Salin semua kredensial</button>
+</section>
+</main>
+<script>
+const accounts=["rayvan","ahmad.sopian","ahmad.syarifatulloh","deden.saepudin","enden.priatna","heri.alghifari","ilham.al.diannosa","kusnadi","tubagus.karaeng"];
+const endpoint="https://pijat-margaasih-patients.anezsky52.workers.dev/api/setup/initialize";
+const statusEl=document.getElementById("status"),run=document.getElementById("run"),secret=document.getElementById("secret");
+let credentials=[];
+function makePassword(){const bytes=crypto.getRandomValues(new Uint8Array(24));return btoa(String.fromCharCode(...bytes)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/g,"")+"!";}
+run.addEventListener("click",async()=>{
+ const key=secret.value.trim();
+ if(!key){statusEl.textContent="Masukkan PM_SETUP_SECRET terlebih dahulu.";return;}
+ if(!confirm("Lanjutkan? Password sementara untuk kesembilan akun akan dibuat dan disimpan sebagai hash di database."))return;
+ run.disabled=true;statusEl.textContent="Sedang menginisialisasi akun…";
+ const passwords={};for(const username of accounts)passwords[username]=makePassword();
+ try{
+  const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({setup_secret:key,passwords})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok||!data.ok)throw new Error(data.error||("Permintaan gagal (HTTP "+response.status+")."));
+  credentials=accounts.map(username=>({username,password:passwords[username]}));
+  document.getElementById("rows").innerHTML=credentials.map(x=>"<tr><td></td><td></td></tr>").join("");
+  [...document.querySelectorAll("#rows tr")].forEach((tr,i)=>{tr.children[0].textContent=credentials[i].username;tr.children[1].textContent=credentials[i].password;});
+  document.getElementById("result").classList.remove("hidden");
+  statusEl.textContent="BERHASIL: 9 akun telah diinisialisasi.";
+  secret.value="";secret.disabled=true;run.textContent="Selesai";
+ }catch(e){statusEl.textContent="Gagal: "+e.message+"\nPastikan secret benar dan Worker sudah deploy. Password belum ditampilkan karena proses belum terkonfirmasi.";}
+ finally{if(!secret.disabled)run.disabled=false;}
+});
+document.getElementById("copy").addEventListener("click",async()=>{
+ const text=credentials.map(x=>x.username+"\t"+x.password).join("\n");
+ try{await navigator.clipboard.writeText(text);statusEl.textContent="Semua kredensial berhasil disalin.";}catch(e){statusEl.textContent="Clipboard tidak tersedia. Salin tabel secara manual.";}
+});
+</script></body></html>
