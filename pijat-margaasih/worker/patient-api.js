@@ -33,9 +33,14 @@ async function auth(req,env){
  const hash=await digest(token);
  return await env.DB.prepare("SELECT u.id,u.username,u.display_name,u.role,u.active FROM pm_sessions s JOIN pm_users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>strftime('%Y-%m-%dT%H:%M:%fZ','now') AND u.active=1").bind(hash).first();
 }
-async function init(env){
- const q=await env.DB.prepare("SELECT COUNT(*) n FROM pm_users WHERE password_hash!='BOOTSTRAP_REQUIRED'").first();
- return Number(q?.n||0)>0;
+const EXPECTED_USERS=["rayvan","ahmad.sopian","enden.priatna","tubagus.karaeng","heri.alghifari","ilham.al.diannosa","ahmad.syarifatulloh","kusnadi","deden.saepudin"];
+async function setupStatus(env){
+ const rows=await env.DB.prepare("SELECT username,password_hash FROM pm_users ORDER BY username").all();
+ const found=rows.results||[];
+ const names=new Set(found.map(x=>x.username));
+ const missing=EXPECTED_USERS.filter(x=>!names.has(x));
+ const initialized=found.filter(x=>x.password_hash!=="BOOTSTRAP_REQUIRED").length;
+ return {total:found.length,expected:EXPECTED_USERS.length,initialized,missing};
 }
 export default {
  async fetch(req,env){
@@ -46,15 +51,32 @@ export default {
    if(!env.DB)return json({error:"Binding D1 env.DB belum dipasang."},500,headers);
    const url=new URL(req.url),path=url.pathname;
    if(path==="/api/health"&&req.method==="GET")return json({ok:true,service:"pijat-margaasih-patient-api",database:"connected"},200,headers);
+   if(path==="/api/setup/status"&&req.method==="GET"){
+    const status=await setupStatus(env);
+    return json({ok:true,...status},200,headers);
+   }
    if(path==="/api/setup/initialize"&&req.method==="POST"){
     if(!env.PM_SETUP_SECRET)return json({error:"Secret PM_SETUP_SECRET belum dipasang di Worker."},503,headers);
     const data=await body(req);
     if(data.setup_secret!==env.PM_SETUP_SECRET)return json({error:"Setup secret tidak cocok."},403,headers);
-    if(await init(env))return json({error:"Inisialisasi sudah pernah dilakukan. Gunakan reset password admin."},409,headers);
-    const accounts=await env.DB.prepare("SELECT id,username FROM pm_users WHERE password_hash='BOOTSTRAP_REQUIRED'").all();
+    const status=await setupStatus(env);
+    if(status.missing.length||status.total!==EXPECTED_USERS.length){
+     return json({error:"Struktur akun di database belum lengkap.",detail:"Ditemukan "+status.total+" akun; seharusnya 9. Akun yang belum ada: "+(status.missing.join(", ")||"tidak ada")+". Periksa database D1 dan jalankan SQL pada database yang sama dengan binding DB."},409,headers);
+    }
+    if(status.initialized===EXPECTED_USERS.length){
+     return json({error:"Semua 9 akun sudah memiliki password. Gunakan menu reset password admin."},409,headers);
+    }
+    const accounts=await env.DB.prepare("SELECT id,username FROM pm_users ORDER BY username").all();
     const passwords=data.passwords||{};
-    if(accounts.results.length!==9||accounts.results.some(a=>typeof passwords[a.username]!=="string"||passwords[a.username].length<12))return json({error:"Kirim password minimal 12 karakter untuk seluruh 9 akun."},400,headers);
-    for(const a of accounts.results){const hash=await passwordHash(passwords[a.username]);await env.DB.prepare("UPDATE pm_users SET password_hash=?,must_change_password=1,updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=?").bind(hash,a.id).run();}
+    if(accounts.results.some(a=>typeof passwords[a.username]!=="string"||passwords[a.username].length<12)){
+     return json({error:"Password untuk seluruh 9 akun wajib dikirim dan minimal 12 karakter."},400,headers);
+    }
+    const statements=[];
+    for(const a of accounts.results){
+     const hash=await passwordHash(passwords[a.username]);
+     statements.push(env.DB.prepare("UPDATE pm_users SET password_hash=?,must_change_password=1,updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=?").bind(hash,a.id));
+    }
+    await env.DB.batch(statements);
     return json({ok:true,message:"9 akun berhasil diinisialisasi. Simpan kredensial dengan aman."},200,headers);
    }
    if(path==="/api/login"&&req.method==="POST"){
@@ -136,6 +158,8 @@ export default {
     return json({ok:true},200,headers);
    }
    return json({error:"Endpoint tidak ditemukan."},404,headers);
-  }catch(e){return json({error:"Terjadi kesalahan server.",detail:env.DEBUG?String(e):undefined},500,headers);}
+  }catch(e){
+   return json({error:"Terjadi kesalahan server.",detail:String(e?.message||e||"Unknown error"),error_name:String(e?.name||"Error")},500,headers);
+  }
  }
 };
