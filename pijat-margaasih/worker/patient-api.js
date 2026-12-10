@@ -14,15 +14,17 @@ const enc = new TextEncoder();
 const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const hex = b => [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
 async function digest(s){return hex(await crypto.subtle.digest("SHA-256",enc.encode(s)));}
+const PBKDF2_ITERATIONS = 100000;
 async function passwordHash(password,salt=b64(crypto.getRandomValues(new Uint8Array(16)))){
  const key=await crypto.subtle.importKey("raw",enc.encode(password),"PBKDF2",false,["deriveBits"]);
- const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(salt),iterations:210000,hash:"SHA-256"},key,256);
- return "pbkdf2$210000$"+salt+"$"+b64(bits);
+ const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(salt),iterations:PBKDF2_ITERATIONS,hash:"SHA-256"},key,256);
+ return "pbkdf2$"+PBKDF2_ITERATIONS+"$"+salt+"$"+b64(bits);
 }
 async function verifyPassword(password,stored){
  const p=String(stored||"").split("$"); if(p.length!==4||p[0]!=="pbkdf2")return false;
+ const iterations=Number(p[1]); if(!Number.isInteger(iterations)||iterations<10000||iterations>PBKDF2_ITERATIONS)return false;
  const key=await crypto.subtle.importKey("raw",enc.encode(password),"PBKDF2",false,["deriveBits"]);
- const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(p[2]),iterations:Number(p[1]),hash:"SHA-256"},key,256);
+ const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(p[2]),iterations,hash:"SHA-256"},key,256);
  return b64(bits)===p[3];
 }
 function id(prefix){return prefix+"_"+b64(crypto.getRandomValues(new Uint8Array(15)));}
