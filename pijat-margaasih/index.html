@@ -528,13 +528,10 @@ header,header *,#site-nav,#site-nav *,#kontak .therapist-list,#kontak .therapist
 </script>
 
 <style id="meta-ads-focus-navigation">
-/* Saat Meta Ads dibuka, sembunyikan menu navigasi umum saja.
-   Bagian dan tampilan website lainnya tetap utuh. */
-body:has(#meta-ads:target) .site-header .navlinks,
-body:has(#meta-ads:target) .site-header .nav-cta,
-body:has(#meta-ads:target) .site-header .mobile-menu-toggle {
-  display: none !important;
-}
+/* Menu umum disembunyikan hanya ketika bagian Meta Ads sedang terlihat. */
+body.meta-ads-in-view header .navlinks,
+body.meta-ads-in-view header .nav-cta,
+body.meta-ads-in-view header .mobile-menu-toggle { display:none !important; }
 </style>
 
 </head>
@@ -592,16 +589,7 @@ body:has(#meta-ads:target) .site-header .mobile-menu-toggle {
    <h3>Kontak Terapis Pijat Margaasih</h3>
    <p>Pilih kontak WhatsApp yang ingin dihubungi.</p>
   </div>
-  <div class="meta-therapist-grid">
-   <a class="meta-therapist" href="https://wa.me/6287882308715" target="_blank" rel="noopener"><span><b>Ahmad Sopian</b><small>0878-8230-8715</small></span><i>↗</i></a>
-   <a class="meta-therapist" href="https://wa.me/6281223649421" target="_blank" rel="noopener"><span><b>Enden Priatna</b><small>0812-2364-9421</small></span><i>↗</i></a>
-   <a class="meta-therapist" href="https://wa.me/6282258481128" target="_blank" rel="noopener"><span><b>Tubagus Karaeng</b><small>0822-5848-1128</small></span><i>↗</i></a>
-   <a class="meta-therapist" href="https://wa.me/6285842853687" target="_blank" rel="noopener"><span><b>Heri Alghifari</b><small>0858-4285-3687</small></span><i>↗</i></a>
-   <a class="meta-therapist" href="https://wa.me/6285864013957" target="_blank" rel="noopener"><span><b>Ilham Al Diannosa</b><small>0858-6401-3957</small></span><i>↗</i></a>
-   <a class="meta-therapist" href="https://wa.me/6283822741716" target="_blank" rel="noopener"><span><b>Ahmad Syarifatulloh</b><small>0838-2274-1716</small></span><i>↗</i></a>
-   <a class="meta-therapist" href="https://wa.me/6289520660402" target="_blank" rel="noopener"><span><b>Kusnadi</b><small>0895-2066-0402</small></span><i>↗</i></a>
-   <a class="meta-therapist" href="https://wa.me/6288210784223" target="_blank" rel="noopener"><span><b>Deden Saepudin</b><small>0882-1078-4223</small></span><i>↗</i></a>
-  </div>
+  <div id="meta-lamp-contacts" class="meta-lamp-contacts"></div>
   <p class="meta-ads-disclaimer">Video yang dipilih saat ini hanya dipratinjau di perangkat ini dan tidak dikirim atau disimpan ke server. Untuk menerbitkan iklan, unggah materi melalui Meta Ads Manager.</p>
  </div>
 </section>
@@ -783,6 +771,26 @@ body:has(#meta-ads:target) .site-header .mobile-menu-toggle {
   status.textContent=file.name+' · '+(file.size/1048576).toFixed(1)+' MB · pratinjau lokal siap';
  });
  window.addEventListener('beforeunload',function(){if(currentUrl)URL.revokeObjectURL(currentUrl);});
+})();
+</script>
+
+
+<script id="meta-ads-focus-and-contacts">
+(function(){
+  var section=document.getElementById('meta-ads');
+  var target=document.getElementById('meta-lamp-contacts');
+  var original=document.querySelector('#kontak .therapist-list');
+  if(target && original && !target.firstElementChild){
+    var list=original.cloneNode(true);
+    list.removeAttribute('id');
+    target.appendChild(list);
+  }
+  if(section && 'IntersectionObserver' in window){
+    var observer=new IntersectionObserver(function(entries){
+      document.body.classList.toggle('meta-ads-in-view',!!(entries[0] && entries[0].isIntersecting));
+    },{threshold:0.08});
+    observer.observe(section);
+  }
 })();
 </script>
 
