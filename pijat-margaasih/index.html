@@ -444,6 +444,31 @@ header,header *,#site-nav,#site-nav *,#kontak .therapist-list,#kontak .therapist
  rotate:none!important;
  scale:none!important;
 }
+
+/* FINAL OVERRIDE: the entire contact section and its menu stay motionless */
+#kontak,#kontak *,
+#site-nav,#site-nav *{
+ animation:none!important;
+ transition-property:none!important;
+ transform:none!important;
+ translate:none!important;
+ rotate:none!important;
+ scale:none!important;
+ scroll-behavior:auto!important;
+}
+#kontak *:hover,#kontak *:active,#kontak *:focus,
+#site-nav *:hover,#site-nav *:active,#site-nav *:focus{
+ animation:none!important;
+ transition:none!important;
+ transform:none!important;
+ translate:none!important;
+ rotate:none!important;
+ scale:none!important;
+}
+#kontak .therapist-link{
+ position:relative!important;
+ top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;
+}
 </style>
 
 <script type="application/ld+json">
