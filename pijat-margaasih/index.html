@@ -481,6 +481,46 @@ header,header *,#site-nav,#site-nav *,#kontak .therapist-list,#kontak .therapist
 /* Rapikan kontak Admin: jabatan dan nomor berada pada baris terpisah */
 .therapist-link .admin-phone{display:block!important;margin-top:4px!important;color:#e7d39f!important;font-size:12px!important;line-height:1.45!important;white-space:normal!important}
 
+
+/* META ADS CAMPAIGN STUDIO — refined holographic panel */
+.meta-ads-section{position:relative;overflow:hidden;padding:clamp(48px,7vw,84px) 0;background:radial-gradient(ellipse at 12% 0%,#153d6b 0,transparent 38%),radial-gradient(ellipse at 90% 80%,#35215f55 0,transparent 36%),linear-gradient(155deg,#040b1a,#091a32 54%,#050d1d);border-block:1px solid #68edff55;color:#effaff}
+.meta-ads-section:before,.meta-ads-section:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #6beeff26;border-radius:50%;pointer-events:none}
+.meta-ads-section:before{left:-240px;top:-180px;box-shadow:0 0 0 35px #6beeff08,0 0 0 70px #6beeff06}
+.meta-ads-section:after{right:-240px;bottom:-200px;box-shadow:0 0 0 35px #aa9aff0a,0 0 0 70px #aa9aff06}
+.meta-ads-section .wrap{position:relative;z-index:1}
+.meta-ads-heading{text-align:center;max-width:700px;margin:0 auto 30px}
+.meta-ads-heading h2{margin:10px 0;color:#f4fbff;font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.045em}
+.meta-ads-heading p,.meta-therapists-head p{margin:0;color:#b8d1e5;font-size:13px;line-height:1.75}
+.meta-ads-eyebrow,.meta-card-label{color:#83f4ff;font-size:9px;font-weight:900;letter-spacing:.2em}
+.meta-command-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.meta-admin-card,.meta-manager-card,.meta-video-panel{position:relative;overflow:hidden;border:1px solid #6cecff65;border-radius:22px;background:linear-gradient(145deg,#102b4bdf,#0a1730f5);box-shadow:0 18px 48px #0005,inset 0 0 35px #61eaff09}
+.meta-admin-card,.meta-manager-card{min-height:270px;padding:25px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.meta-admin-avatar{width:64px;height:64px;margin:13px 0 8px;display:grid;place-items:center;border:1px solid #8af5ff;border-radius:50%;background:radial-gradient(circle,#2b6580,#101a3a);color:#b9faff;font-size:20px;font-weight:900;box-shadow:0 0 28px #62eaff48}
+.meta-admin-card h3,.meta-manager-card h3,.meta-video-copy h3,.meta-therapists-head h3{margin:7px 0;color:#f4fbff;font-size:22px;letter-spacing:-.025em}
+.meta-admin-card p,.meta-manager-card p,.meta-video-copy p{margin:0;color:#b8d1e5;font-size:12px;line-height:1.7}
+.meta-contact-button,.meta-manager-button{display:inline-flex;align-items:center;justify-content:center;min-height:43px;margin-top:17px;padding:11px 17px;border:1px solid #75efff8a;border-radius:999px;background:linear-gradient(110deg,#83f5ff,#b5a1ff);color:#071225;font-size:11px;font-weight:900;text-align:center}
+.meta-manager-orb{width:72px;height:72px;margin:5px 0 12px;display:grid;place-items:center;border:1px solid #9a9bff;border-radius:50%;background:radial-gradient(circle,#344f85,#111936);box-shadow:0 0 0 10px #a99aff0d,0 0 35px #6deeff3c;color:#aefaff;font-size:45px;font-weight:400;animation:metaLogoGlow 4s ease-in-out infinite}
+@keyframes metaLogoGlow{0%,100%{filter:brightness(1);box-shadow:0 0 0 10px #a99aff0d,0 0 25px #6deeff2a}50%{filter:brightness(1.35);box-shadow:0 0 0 13px #a99aff12,0 0 42px #6deeff66}}
+.meta-video-panel{display:grid;grid-template-columns:.85fr 1.15fr;gap:22px;align-items:center;margin-top:18px;padding:clamp(20px,3vw,30px)}
+.meta-upload-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:15px;padding:11px 17px;border:1px solid #82f2ff8a;border-radius:12px;background:#6cecff12;color:#dffcff;font-size:12px;font-weight:850;cursor:pointer}
+.meta-video-input{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;overflow:hidden!important;clip:rect(0,0,0,0)!important}
+.meta-video-note,.meta-ads-disclaimer{color:#91aec6;font-size:10px;line-height:1.65}
+.meta-video-preview{min-height:230px;display:grid;place-items:center;overflow:hidden;border:1px dashed #72eaff70;border-radius:16px;background:radial-gradient(ellipse,#123d60,#071225 75%);aspect-ratio:16/9}
+.meta-video-placeholder{display:flex;flex-direction:column;align-items:center;gap:8px;color:#bcefff;text-align:center}
+.meta-video-placeholder span{width:48px;height:48px;display:grid;place-items:center;border:1px solid #7cf0ff;border-radius:50%;box-shadow:0 0 25px #62eaff3b;font-size:20px}
+.meta-video-placeholder strong{font-size:10px;letter-spacing:.2em}
+.meta-video-placeholder small{color:#8eabc4;font-size:9px}
+.meta-video-preview video{display:block;width:100%;height:100%;max-height:430px;object-fit:contain;background:#020712}
+.meta-therapists-head{text-align:center;margin:36px 0 17px}
+.meta-therapists-head h3{margin:7px 0}
+.meta-therapist-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.meta-therapist{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border:1px solid #67eaff3d;border-radius:14px;background:linear-gradient(110deg,#ffffff0b,#ffffff04);color:#f0fbff}
+.meta-therapist b{display:block;font-size:12px}.meta-therapist small{display:block;margin-top:3px;color:#9fc2d8;font-size:11px}
+.meta-therapist i{font-style:normal;color:#8cf5ff;font-size:17px}
+.meta-ads-disclaimer{margin:17px 0 0;text-align:center}
+@media(max-width:700px){.meta-command-grid,.meta-video-panel{grid-template-columns:1fr}.meta-video-preview{min-height:190px}.meta-therapist-grid{grid-template-columns:1fr}.meta-admin-card,.meta-manager-card{min-height:245px}}
+@media(prefers-reduced-motion:reduce){.meta-manager-orb{animation:none!important}}
+
 </style>
 
 <script type="application/ld+json">
@@ -499,35 +539,59 @@ header,header *,#site-nav,#site-nav *,#kontak .therapist-list,#kontak .therapist
 
 <section id="meta-ads" class="meta-ads-section">
  <div class="wrap">
-  <div class="meta-ads-card">
-   <div class="meta-ads-copy">
-    <div class="meta-ads-eyebrow">✦ DIGITAL CAMPAIGN · FACEBOOK & INSTAGRAM</div>
-    <h2>Jangkau lebih banyak pelanggan di sekitar Margaasih.</h2>
-    <p>Halaman ini disiapkan sebagai tujuan iklan Pijat Margaasih. Calon pelanggan dapat melihat layanan, mengenal tim terapis, lalu menghubungi Admin melalui WhatsApp untuk menanyakan jadwal.</p>
-    <div class="meta-ads-actions">
-     <a class="meta-ads-primary" href="https://wa.me/6282351544154?text=Halo%20Admin%20Pijat%20Margaasih%2C%20saya%20melihat%20iklan%20Facebook%2FInstagram%20dan%20ingin%20bertanya." target="_blank" rel="noopener" data-track="whatsapp_click">Hubungi Admin dari Iklan ↗</a>
-     <a class="meta-ads-secondary" href="https://www.facebook.com/adsmanager/" target="_blank" rel="noopener">Buka Meta Ads Manager ↗</a>
-    </div>
-    <div class="meta-ads-footnote">Iklan Facebook dan Instagram dikelola melalui akun Meta milik Admin. Tombol ini membuka Meta Ads Manager; penayangan iklan tetap memerlukan pengaturan dan persetujuan Admin di Meta.</div>
-   </div>
-   <div class="meta-ads-visual holo-stage" aria-label="Animasi hologram kampanye Facebook dan Instagram">
-    <div class="holo-grid"></div>
-    <div class="holo-orbit holo-orbit-a"></div><div class="holo-orbit holo-orbit-b"></div>
-    <div class="holo-platform"></div>
-    <div class="holo-phone">
-     <div class="holo-phone-top"><i></i><span>LIVE CAMPAIGN</span><b>●</b></div>
-     <div class="holo-screen-brand">PM</div>
-     <div class="holo-screen-title">PIJAT<br>MARGAASIH</div>
-     <div class="holo-screen-line"></div>
-     <div class="holo-socials"><span>f</span><span>◎</span><span>↗</span></div>
-     <div class="holo-screen-foot">FACEBOOK · INSTAGRAM</div>
-    </div>
-    <span class="holo-chip holo-chip-one">✦ LOCAL REACH</span>
-    <span class="holo-chip holo-chip-two">◉ WHATSAPP</span>
-    <span class="holo-chip holo-chip-three">✧ DIGITAL PRESENCE</span>
-    <div class="holo-caption"><strong>CAMPAIGN HOLOGRAM</strong><small>CONNECT · ENGAGE · INQUIRE</small></div>
-   </div>
+  <div class="meta-ads-heading">
+   <div class="meta-ads-eyebrow">✦ META BUSINESS · PIJAT MARGAASIH</div>
+   <h2>Meta Ads Campaign Studio</h2>
+   <p>Kelola materi promosi dan hubungi tim Pijat Margaasih melalui satu tampilan.</p>
   </div>
+  <div class="meta-command-grid">
+   <article class="meta-admin-card">
+    <div class="meta-card-label">ADMIN RESMI</div>
+    <div class="meta-admin-avatar">RV</div>
+    <h3>Ray Van Setiawan</h3>
+    <p>Admin Pijat Margaasih</p>
+    <a href="https://wa.me/6282351544154?text=Halo%20Admin%20Pijat%20Margaasih%2C%20saya%20ingin%20bertanya%20tentang%20iklan." target="_blank" rel="noopener" class="meta-contact-button" data-track="whatsapp_click">WhatsApp Admin · 0823-5154-4154 ↗</a>
+   </article>
+   <article class="meta-manager-card">
+    <div class="meta-manager-orb" aria-hidden="true"><span>∞</span></div>
+    <div class="meta-card-label">FACEBOOK · INSTAGRAM</div>
+    <h3>Meta Ads Manager</h3>
+    <p>Buka pengelola kampanye resmi untuk menyiapkan, mengatur anggaran, dan menerbitkan iklan.</p>
+    <a class="meta-manager-button" href="https://www.facebook.com/adsmanager/" target="_blank" rel="noopener">Buka Meta Ads Manager ↗</a>
+   </article>
+  </div>
+
+  <section class="meta-video-panel" aria-labelledby="meta-video-title">
+   <div class="meta-video-copy">
+    <div class="meta-card-label">CREATIVE UPLOAD</div>
+    <h3 id="meta-video-title">Video Iklan Pijat Margaasih</h3>
+    <p>Pilih video dari HP untuk melihat pratinjau materi iklan sebelum digunakan di Meta Ads Manager.</p>
+    <label class="meta-upload-button" for="meta-ad-video">＋ Pilih video dari perangkat</label>
+    <input id="meta-ad-video" class="meta-video-input" type="file" accept="video/mp4,video/webm,video/quicktime,video/*">
+    <p class="meta-video-note" id="meta-video-status" aria-live="polite">Belum ada video dipilih · MP4 disarankan.</p>
+   </div>
+   <div class="meta-video-preview" id="meta-video-preview">
+    <div class="meta-video-placeholder"><span>▶</span><strong>VIDEO PREVIEW</strong><small>Pratinjau akan tampil di sini</small></div>
+    <video id="meta-ad-video-player" controls playsinline hidden></video>
+   </div>
+  </section>
+
+  <div class="meta-therapists-head">
+   <div class="meta-card-label">TIM TERAPIS</div>
+   <h3>Kontak Terapis Pijat Margaasih</h3>
+   <p>Pilih kontak WhatsApp yang ingin dihubungi.</p>
+  </div>
+  <div class="meta-therapist-grid">
+   <a class="meta-therapist" href="https://wa.me/6287882308715" target="_blank" rel="noopener"><span><b>Ahmad Sopian</b><small>0878-8230-8715</small></span><i>↗</i></a>
+   <a class="meta-therapist" href="https://wa.me/6281223649421" target="_blank" rel="noopener"><span><b>Enden Priatna</b><small>0812-2364-9421</small></span><i>↗</i></a>
+   <a class="meta-therapist" href="https://wa.me/6282258481128" target="_blank" rel="noopener"><span><b>Tubagus Karaeng</b><small>0822-5848-1128</small></span><i>↗</i></a>
+   <a class="meta-therapist" href="https://wa.me/6285842853687" target="_blank" rel="noopener"><span><b>Heri Alghifari</b><small>0858-4285-3687</small></span><i>↗</i></a>
+   <a class="meta-therapist" href="https://wa.me/6285864013957" target="_blank" rel="noopener"><span><b>Ilham Al Diannosa</b><small>0858-6401-3957</small></span><i>↗</i></a>
+   <a class="meta-therapist" href="https://wa.me/6283822741716" target="_blank" rel="noopener"><span><b>Ahmad Syarifatulloh</b><small>0838-2274-1716</small></span><i>↗</i></a>
+   <a class="meta-therapist" href="https://wa.me/6289520660402" target="_blank" rel="noopener"><span><b>Kusnadi</b><small>0895-2066-0402</small></span><i>↗</i></a>
+   <a class="meta-therapist" href="https://wa.me/6288210784223" target="_blank" rel="noopener"><span><b>Deden Saepudin</b><small>0882-1078-4223</small></span><i>↗</i></a>
+  </div>
+  <p class="meta-ads-disclaimer">Video yang dipilih saat ini hanya dipratinjau di perangkat ini dan tidak dikirim atau disimpan ke server. Untuk menerbitkan iklan, unggah materi melalui Meta Ads Manager.</p>
  </div>
 </section>
 <section id="faq" class="faq-section" style="background-color:#071225 !important;background-image:radial-gradient(ellipse at 50% 0%,#123c60 0%,transparent 58%),linear-gradient(145deg,#050d1d 0%,#0a1b32 52%,#050d1d 100%) !important;color:#f4fbff !important;border-top:1px solid #69eaff !important;border-bottom:1px solid #69eaff !important;"><div class="wrap"><div class="section-head"><div class="kicker">✦ Informasi umum</div><h2>Pertanyaan yang sering diajukan</h2></div><div class="faq"><details><summary>Bagaimana cara menanyakan layanan?</summary><p>Tekan tombol WhatsApp pada halaman ini dan kirim pertanyaan kepada kontak Pijat Margaasih.</p></details><details><summary>Apakah biaya dan jadwal tercantum di website?</summary><p>Untuk memastikan informasi terbaru, silakan tanyakan biaya dan ketersediaan jadwal secara langsung melalui WhatsApp.</p></details><details><summary>Di mana lokasi layanan?</summary><p>Area layanan yang diinformasikan adalah Margaasih, Kabupaten Bandung. Silakan hubungi kontak untuk konfirmasi alamat dan petunjuk kunjungan.</p></details></div></div></section>
@@ -686,5 +750,30 @@ header,header *,#site-nav,#site-nav *,#kontak .therapist-list,#kontak .therapist
  });
 })();
 </script>
+
+<script>
+(function(){
+ const input=document.getElementById('meta-ad-video');
+ const player=document.getElementById('meta-ad-video-player');
+ const preview=document.getElementById('meta-video-preview');
+ const status=document.getElementById('meta-video-status');
+ if(!input||!player||!preview||!status)return;
+ let currentUrl='';
+ input.addEventListener('change',function(){
+  const file=input.files&&input.files[0];
+  if(!file)return;
+  if(!file.type.startsWith('video/')){status.textContent='File harus berupa video.';input.value='';return;}
+  if(currentUrl)URL.revokeObjectURL(currentUrl);
+  currentUrl=URL.createObjectURL(file);
+  player.src=currentUrl;
+  player.hidden=false;
+  const placeholder=preview.querySelector('.meta-video-placeholder');
+  if(placeholder)placeholder.hidden=true;
+  status.textContent=file.name+' · '+(file.size/1048576).toFixed(1)+' MB · pratinjau lokal siap';
+ });
+ window.addEventListener('beforeunload',function(){if(currentUrl)URL.revokeObjectURL(currentUrl);});
+})();
+</script>
+
 </body>
 </html>
