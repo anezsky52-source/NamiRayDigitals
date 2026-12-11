@@ -521,27 +521,28 @@ header,header *,#site-nav,#site-nav *,#kontak .therapist-list,#kontak .therapist
 @media(max-width:700px){.meta-command-grid,.meta-video-panel{grid-template-columns:1fr}.meta-video-preview{min-height:190px}.meta-therapist-grid{grid-template-columns:1fr}.meta-admin-card,.meta-manager-card{min-height:245px}}
 @media(prefers-reduced-motion:reduce){.meta-manager-orb{animation:none!important}}
 
+/* Meta Ads: kartu terapis statis, rapi, dan tidak menggandakan admin. */
+#meta-lamp-contacts{width:100%;margin:0 auto}
+#meta-lamp-contacts .therapist-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+#meta-lamp-contacts .therapist-link,
+#meta-lamp-contacts .therapist-link:hover,
+#meta-lamp-contacts .therapist-link:focus,
+#meta-lamp-contacts .therapist-link:active{min-height:68px;transform:none!important;transition:none!important;animation:none!important;background:linear-gradient(110deg,#ffffff0b,#ffffff04);border-color:#67eaff3d}
+#meta-lamp-contacts .therapist-link *{animation:none!important;transition:none!important;transform:none!important}
+#meta-lamp-contacts .therapist-link strong{color:#f4fbff}
+#meta-lamp-contacts .therapist-link small{color:#b8d1e5}
+#meta-lamp-contacts .therapist-link .status-lamps{display:inline-flex!important;visibility:visible!important;opacity:1!important}
+#meta-lamp-contacts .therapist-link .lamp{width:12px!important;height:12px!important;min-width:12px!important}
+#meta-video-preview video[hidden]{display:none!important}
+@media(max-width:700px){#meta-lamp-contacts .therapist-list{grid-template-columns:1fr}}
+
 </style>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","name":"Pijat Margaasih","url":"https://anezsky52-source.github.io/NamiRayDigitals/pijat-margaasih/","areaServed":{"@type":"Place","name":"Margaasih, Kabupaten Bandung, Jawa Barat, Indonesia"},"telephone":"+6282351544154","description":"Informasi layanan pijat, bekam, akupuntur, dan gurah di area Margaasih. Hubungi melalui WhatsApp untuk menanyakan prosedur, biaya, dan jadwal."}
 </script>
 
-<style id="meta-ads-focus-navigation">
-/* Menu umum disembunyikan hanya ketika bagian Meta Ads sedang terlihat. */
-body.meta-ads-in-view header .navlinks,
-body.meta-ads-in-view header .nav-cta,
-body.meta-ads-in-view header .mobile-menu-toggle { display:none !important; }
-</style>
 
-<style id="meta-ads-final-fix">
-body.meta-ads-in-view header .navlinks,
-body.meta-ads-in-view header .nav-cta,
-body.meta-ads-in-view header .mobile-menu-toggle{display:none!important}
-#meta-lamp-contacts .therapist-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-#meta-lamp-contacts .therapist-link{min-height:68px}
-@media(max-width:700px){#meta-lamp-contacts .therapist-list{grid-template-columns:1fr}}
-</style>
 </head>
 <body>
 <div class="topline"><div class="wrap"><span>✦ PIJAT & PERAWATAN TRADISIONAL • MARGAASIH, KABUPATEN BANDUNG</span><span>Informasi layanan dan jadwal melalui WhatsApp</span></div></div>
@@ -758,7 +759,7 @@ body.meta-ads-in-view header .mobile-menu-toggle{display:none!important}
 })();
 </script>
 
-<script>
+<script id="meta-video-preview-handler">
 (function(){
  const input=document.getElementById('meta-ad-video');
  const player=document.getElementById('meta-ad-video-player');
@@ -766,17 +767,26 @@ body.meta-ads-in-view header .mobile-menu-toggle{display:none!important}
  const status=document.getElementById('meta-video-status');
  if(!input||!player||!preview||!status)return;
  let currentUrl='';
+ const placeholder=preview.querySelector('.meta-video-placeholder');
  input.addEventListener('change',function(){
   const file=input.files&&input.files[0];
   if(!file)return;
-  if(!file.type.startsWith('video/')){status.textContent='File harus berupa video.';input.value='';return;}
+  if(!file.type||!file.type.startsWith('video/')){
+   status.textContent='Format tidak didukung. Silakan pilih file video.';
+   input.value='';
+   return;
+  }
   if(currentUrl)URL.revokeObjectURL(currentUrl);
   currentUrl=URL.createObjectURL(file);
+  player.pause();
   player.src=currentUrl;
   player.hidden=false;
-  const placeholder=preview.querySelector('.meta-video-placeholder');
   if(placeholder)placeholder.hidden=true;
-  status.textContent=file.name+' · '+(file.size/1048576).toFixed(1)+' MB · pratinjau lokal siap';
+  status.textContent='Video siap dipratinjau: '+file.name+' · '+(file.size/1048576).toFixed(1)+' MB';
+  player.onerror=function(){
+   status.textContent='Video dipilih, tetapi format ini tidak dapat dipratinjau oleh browser. Coba MP4.';
+  };
+  player.load();
  });
  window.addEventListener('beforeunload',function(){if(currentUrl)URL.revokeObjectURL(currentUrl);});
 })();
@@ -788,20 +798,29 @@ body.meta-ads-in-view header .mobile-menu-toggle{display:none!important}
   var target=document.getElementById('meta-lamp-contacts');
   var source=document.querySelector('#kontak .therapist-list');
   if(!target||!source)return;
-  target.replaceChildren();
+  var seen=Object.create(null);
   var list=document.createElement('div');
   list.className='therapist-list meta-ads-lamp-list';
   source.querySelectorAll('.therapist-link').forEach(function(card){
-    var phone=card.href||'';
-    /* Admin ditampilkan terpisah pada kartu Admin resmi di atas. */
-    if(phone.indexOf('6282351544154')!==-1)return;
+    var href=card.getAttribute('href')||'';
+    var match=href.match(/wa\.me\/(\d+)/);
+    var phone=match?match[1]:'';
+    /* Admin sudah ditampilkan satu kali pada kartu Admin Resmi. */
+    if(!phone||phone==='6282351544154'||seen[phone])return;
+    seen[phone]=true;
     var copy=card.cloneNode(true);
+    copy.removeAttribute('id');
     copy.style.animation='none';
     copy.style.transition='none';
     copy.style.transform='none';
+    copy.querySelectorAll('*').forEach(function(node){
+      node.style.animation='none';
+      node.style.transition='none';
+      node.style.transform='none';
+    });
     list.appendChild(copy);
   });
-  target.appendChild(list);
+  target.replaceChildren(list);
 })();
 </script>
 
