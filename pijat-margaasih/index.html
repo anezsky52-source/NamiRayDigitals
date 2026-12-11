@@ -409,6 +409,11 @@ html body main section#faq.faq-section .faq details p{color:#e5f0fa!important}
 @media(max-width:420px){.holo-stage{min-height:335px}.holo-phone{scale:.88}.holo-chip{font-size:7px;padding:6px 7px}.holo-orbit{width:220px}.holo-orbit-b{width:245px}.holo-chip-one{left:3%}.holo-chip-two{right:3%}.holo-chip-three{left:4%}}
 @media(prefers-reduced-motion:reduce){.holo-orbit,.holo-phone,.holo-platform,.holo-chip{animation:none!important}}
 
+
+/* Keep therapist names and phone numbers completely still; animate hologram artwork only */
+.therapist-link,.therapist-link strong,.therapist-link small,.therapist-link .arrow{animation:none!important;translate:none!important}
+.therapist-link:hover{transform:none!important}
+.therapist-link .arrow{transition:none!important}
 </style>
 
 <script type="application/ld+json">
