@@ -414,6 +414,36 @@ html body main section#faq.faq-section .faq details p{color:#e5f0fa!important}
 .therapist-link,.therapist-link strong,.therapist-link small,.therapist-link .arrow{animation:none!important;translate:none!important}
 .therapist-link:hover{transform:none!important}
 .therapist-link .arrow{transition:none!important}
+
+/* STRICT STATIC CONTACTS AND NAVIGATION: no motion on menu or therapist details */
+header,header *,#site-nav,#site-nav *,#kontak .therapist-list,#kontak .therapist-list *{
+ animation:none!important;
+ transition:none!important;
+ transform:none!important;
+ translate:none!important;
+ rotate:none!important;
+ scale:none!important;
+}
+#site-nav a:hover,#site-nav a:active,
+#kontak .therapist-link:hover,#kontak .therapist-link:active{
+ animation:none!important;
+ transition:none!important;
+ transform:none!important;
+ translate:none!important;
+ rotate:none!important;
+ scale:none!important;
+}
+#kontak .therapist-link,
+#kontak .therapist-link strong,
+#kontak .therapist-link small,
+#kontak .therapist-link .arrow{
+ animation:none!important;
+ transition:none!important;
+ transform:none!important;
+ translate:none!important;
+ rotate:none!important;
+ scale:none!important;
+}
 </style>
 
 <script type="application/ld+json">
