@@ -785,31 +785,23 @@ body.meta-ads-in-view header .mobile-menu-toggle{display:none!important}
 
 <script id="meta-ads-focus-and-contacts">
 (function(){
-  var section=document.getElementById('meta-ads');
   var target=document.getElementById('meta-lamp-contacts');
   var source=document.querySelector('#kontak .therapist-list');
-  function syncContacts(){
-    if(!target||!source)return;
-    target.replaceChildren();
-    var list=source.cloneNode(true);
-    list.classList.add('meta-ads-lamp-list');
-    target.appendChild(list);
-    target.querySelectorAll('.meta-therapist').forEach(function(node){node.remove();});
-  }
-  syncContacts();
-  if(section && 'IntersectionObserver' in window){
-    var observer=new IntersectionObserver(function(entries){
-      var visible=!!(entries[0]&&entries[0].isIntersecting);
-      document.body.classList.toggle('meta-ads-in-view',visible);
-      var header=document.querySelector('header');
-      if(header){
-        header.querySelectorAll('.navlinks,.nav-cta,.mobile-menu-toggle').forEach(function(el){
-          el.style.setProperty('display',visible?'none':'','important');
-        });
-      }
-    },{threshold:0.12});
-    observer.observe(section);
-  }
+  if(!target||!source)return;
+  target.replaceChildren();
+  var list=document.createElement('div');
+  list.className='therapist-list meta-ads-lamp-list';
+  source.querySelectorAll('.therapist-link').forEach(function(card){
+    var phone=card.href||'';
+    /* Admin ditampilkan terpisah pada kartu Admin resmi di atas. */
+    if(phone.indexOf('6282351544154')!==-1)return;
+    var copy=card.cloneNode(true);
+    copy.style.animation='none';
+    copy.style.transition='none';
+    copy.style.transform='none';
+    list.appendChild(copy);
+  });
+  target.appendChild(list);
 })();
 </script>
 
