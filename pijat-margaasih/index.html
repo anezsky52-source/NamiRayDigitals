@@ -534,6 +534,14 @@ body.meta-ads-in-view header .nav-cta,
 body.meta-ads-in-view header .mobile-menu-toggle { display:none !important; }
 </style>
 
+<style id="meta-ads-final-fix">
+body.meta-ads-in-view header .navlinks,
+body.meta-ads-in-view header .nav-cta,
+body.meta-ads-in-view header .mobile-menu-toggle{display:none!important}
+#meta-lamp-contacts .therapist-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#meta-lamp-contacts .therapist-link{min-height:68px}
+@media(max-width:700px){#meta-lamp-contacts .therapist-list{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div class="topline"><div class="wrap"><span>✦ PIJAT & PERAWATAN TRADISIONAL • MARGAASIH, KABUPATEN BANDUNG</span><span>Informasi layanan dan jadwal melalui WhatsApp</span></div></div>
@@ -779,16 +787,27 @@ body.meta-ads-in-view header .mobile-menu-toggle { display:none !important; }
 (function(){
   var section=document.getElementById('meta-ads');
   var target=document.getElementById('meta-lamp-contacts');
-  var original=document.querySelector('#kontak .therapist-list');
-  if(target && original && !target.firstElementChild){
-    var list=original.cloneNode(true);
-    list.removeAttribute('id');
+  var source=document.querySelector('#kontak .therapist-list');
+  function syncContacts(){
+    if(!target||!source)return;
+    target.replaceChildren();
+    var list=source.cloneNode(true);
+    list.classList.add('meta-ads-lamp-list');
     target.appendChild(list);
+    target.querySelectorAll('.meta-therapist').forEach(function(node){node.remove();});
   }
+  syncContacts();
   if(section && 'IntersectionObserver' in window){
     var observer=new IntersectionObserver(function(entries){
-      document.body.classList.toggle('meta-ads-in-view',!!(entries[0] && entries[0].isIntersecting));
-    },{threshold:0.08});
+      var visible=!!(entries[0]&&entries[0].isIntersecting);
+      document.body.classList.toggle('meta-ads-in-view',visible);
+      var header=document.querySelector('header');
+      if(header){
+        header.querySelectorAll('.navlinks,.nav-cta,.mobile-menu-toggle').forEach(function(el){
+          el.style.setProperty('display',visible?'none':'','important');
+        });
+      }
+    },{threshold:0.12});
     observer.observe(section);
   }
 })();
