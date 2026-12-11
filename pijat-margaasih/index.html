@@ -543,10 +543,23 @@ header,header *,#site-nav,#site-nav *,#kontak .therapist-list,#kontak .therapist
 </script>
 
 
+<style id="meta-ads-standalone-modal">
+/* Meta Ads dibuka sebagai panel mandiri, terpisah dari isi halaman utama. */
+.meta-nav-cta{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-left:auto;padding:12px 17px;border:1px solid #71f6ff9c;border-radius:999px;background:linear-gradient(115deg,#102d4b,#241c4d);color:#aafaff;font-size:13px;font-weight:900;box-shadow:0 0 18px #55eaff30;cursor:pointer;white-space:nowrap}
+.meta-nav-cta:hover{filter:brightness(1.12)}
+#meta-ads.meta-ads-section{display:none;position:fixed;inset:0;z-index:9500;overflow-y:auto;overscroll-behavior:contain;padding:22px 14px 40px;background:radial-gradient(ellipse at 50% 0%,#163b5b 0%,transparent 55%),#050b19}
+#meta-ads.meta-ads-section.meta-ads-open{display:block}
+#meta-ads .meta-ads-modal-bar{width:min(1100px,100%);margin:0 auto 14px;display:flex;justify-content:flex-end;position:sticky;top:0;z-index:2}
+#meta-ads .meta-ads-close{border:1px solid #71f6ff88;border-radius:999px;padding:11px 17px;background:#102b49;color:#dffaff;font-weight:850;cursor:pointer;box-shadow:0 0 18px #55eaff25}
+#meta-ads .wrap{width:min(1100px,100%);margin:0 auto}
+#meta-ads .meta-ads-heading{text-align:center;margin-bottom:22px}
+body.meta-ads-modal-open{overflow:hidden}
+@media(max-width:600px){.meta-nav-cta{padding:10px 11px;font-size:11px;margin-left:0}.nav-cta{padding:10px 11px;font-size:11px}header nav{gap:7px}#meta-ads.meta-ads-section{padding:12px 10px 28px}}
+</style>
 </head>
 <body>
 <div class="topline"><div class="wrap"><span>✦ PIJAT & PERAWATAN TRADISIONAL • MARGAASIH, KABUPATEN BANDUNG</span><span>Informasi layanan dan jadwal melalui WhatsApp</span></div></div>
-<header><nav class="wrap"><a class="brand" href="#home" aria-label="Pijat Margaasih beranda"><span class="brandmark">✧</span><span>PIJAT MARGAASIH<small>NAMIRAYDIGITALS PRODUCT</small></span></a><button class="mobile-menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="site-nav">☰</button><div class="navlinks" id="site-nav"><a href="#layanan">Layanan</a><a href="#tentang">Tentang</a><a href="#proses">Cara Menghubungi</a><a href="#kontak">Tim Terapis</a><a href="#meta-ads">Meta Ads</a><a href="./portal-staf.html">Login Staf</a></div><button class="nav-cta" type="button" data-payment-open>▣ Pembayaran</button></nav></header>
+<header><nav class="wrap"><a class="brand" href="#home" aria-label="Pijat Margaasih beranda"><span class="brandmark">✧</span><span>PIJAT MARGAASIH<small>NAMIRAYDIGITALS PRODUCT</small></span></a><button class="mobile-menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="site-nav">☰</button><div class="navlinks" id="site-nav"><a href="#layanan">Layanan</a><a href="#tentang">Tentang</a><a href="#proses">Cara Menghubungi</a><a href="#kontak">Tim Terapis</a><a href="./portal-staf.html">Login Staf</a></div><button class="meta-nav-cta" type="button" data-meta-open aria-haspopup="dialog" aria-expanded="false">✦ Meta Ads</button><button class="nav-cta" type="button" data-payment-open>▣ Pembayaran</button></nav></header>
 <main>
 <section class="hero" id="home"><div class="wrap hero-grid"><div class="hero-copy"><div class="eyebrow">Sehat • Segar • Bahagia</div><h1>Luangkan waktu untuk <em>merawat diri.</em></h1><p>Temukan informasi pilihan layanan pijat dan perawatan tradisional di Margaasih. Tanyakan prosedur, biaya, dan jadwal secara langsung melalui WhatsApp.</p><div class="actions"><a class="btn btn-primary" data-track="whatsapp_click" href="#kontak">Pilih Terapis via WhatsApp ↗</a><a class="btn btn-outline" href="#layanan">Lihat Layanan ↓</a></div><p class="micro">Komunikasi langsung • Informasi jelas • Area Margaasih</p></div><div class="hero-visual"><div class="visual-frame"><div class="lotus" aria-hidden="true">✿</div><div class="visual-caption"><strong>PIJAT MARGAASIH</strong><span>CARE • COMFORT • WELLNESS</span></div></div><div class="visual-tag tag-one">✧ Perawatan tradisional</div><div class="visual-tag tag-two">Margaasih · Bandung</div></div></div></section>
 <div class="trustbar"><div class="wrap"><div class="trust"><b>4 pilihan layanan</b>Pijat • Bekam • Akupuntur • Gurah</div><div class="trust"><b>Kontak langsung</b>Informasi melalui WhatsApp</div><div class="trust"><b>Area layanan</b>Margaasih, Kabupaten Bandung</div></div></div>
@@ -554,11 +567,12 @@ header,header *,#site-nav,#site-nav *,#kontak .therapist-list,#kontak .therapist
 <section class="about" id="tentang"><div class="wrap about-grid"><div class="about-visual"><span>PIJAT MARGAASIH / WELLNESS</span><strong>Pelayanan ramah. Informasi jelas. Kenyamanan Anda.</strong><span>NAMIRAYDIGITALS PRODUCT</span></div><div class="about-copy"><div class="kicker">Tentang kami</div><h2>Informasi layanan dalam satu tempat.</h2><p>Pijat Margaasih menjadi pusat informasi untuk pilihan layanan pijat, bekam, akupuntur, dan gurah. Hubungi kami untuk bertanya mengenai prosedur, biaya, jadwal, serta hal yang perlu dipersiapkan sebelum kunjungan.</p><div class="checks"><div class="check">Informasi layanan</div><div class="check">Kontak WhatsApp</div><div class="check">Tanya jadwal</div><div class="check">Konfirmasi biaya</div></div></div></div></section>
 <section id="proses"><div class="wrap"><div class="section-head"><div class="kicker">✦ Mudah dan praktis</div><h2>Cara menghubungi kami</h2><p>Mulai dengan mengirim pesan. Kami akan membantu memberikan informasi awal.</p></div><div class="steps"><article class="step"><b>01 — HUBUNGI</b><h3>Kirim pertanyaan</h3><p>Tekan tombol WhatsApp untuk memulai percakapan dengan kontak Pijat Margaasih.</p></article><article class="step"><b>02 — DISKUSIKAN</b><h3>Sampaikan kebutuhan</h3><p>Tanyakan layanan, prosedur, biaya, serta informasi yang ingin Anda ketahui.</p></article><article class="step"><b>03 — KONFIRMASI</b><h3>Tanyakan jadwal</h3><p>Konfirmasikan ketersediaan waktu dan detail kunjungan langsung melalui WhatsApp.</p></article></div></div></section>
 
-<section id="meta-ads" class="meta-ads-section">
+<section id="meta-ads" class="meta-ads-section" role="dialog" aria-modal="true" aria-labelledby="meta-ads-title">
+ <div class="meta-ads-modal-bar"><button type="button" class="meta-ads-close" data-meta-close aria-label="Tutup Meta Ads">✕ Tutup Meta Ads</button></div>
  <div class="wrap">
   <div class="meta-ads-heading">
    <div class="meta-ads-eyebrow">✦ META BUSINESS · PIJAT MARGAASIH</div>
-   <h2>Meta Ads Campaign Studio</h2>
+   <h2 id="meta-ads-title">Meta Ads Campaign Studio</h2>
    <p>Kelola materi promosi dan hubungi tim Pijat Margaasih melalui satu tampilan.</p>
   </div>
   <div class="meta-command-grid">
@@ -824,5 +838,30 @@ header,header *,#site-nav,#site-nav *,#kontak .therapist-list,#kontak .therapist
 })();
 </script>
 
+<script id="meta-ads-standalone-controls">
+(function(){
+ const panel=document.getElementById('meta-ads');
+ const openButton=document.querySelector('[data-meta-open]');
+ const closeButton=document.querySelector('[data-meta-close]');
+ if(!panel||!openButton||!closeButton)return;
+ function openPanel(){
+  panel.classList.add('meta-ads-open');
+  document.body.classList.add('meta-ads-modal-open');
+  openButton.setAttribute('aria-expanded','true');
+  closeButton.focus();
+ }
+ function closePanel(){
+  panel.classList.remove('meta-ads-open');
+  document.body.classList.remove('meta-ads-modal-open');
+  openButton.setAttribute('aria-expanded','false');
+  openButton.focus();
+ }
+ openButton.addEventListener('click',openPanel);
+ closeButton.addEventListener('click',closePanel);
+ document.addEventListener('keydown',function(event){
+  if(event.key==='Escape'&&panel.classList.contains('meta-ads-open'))closePanel();
+ });
+})();
+</script>
 </body>
 </html>
