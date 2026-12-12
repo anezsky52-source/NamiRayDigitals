@@ -888,8 +888,9 @@ body.meta-ads-modal-open{overflow:hidden}
 (function(){
  const target=document.getElementById('meta-lamp-contacts');if(!target)return;
  const api=(localStorage.getItem('pm_patient_api')||'').replace(/\\/$/,'');if(!api)return;
- function apply(rows){const byPhone=Object.create(null);(rows||[]).forEach(function(t){const p=String(t.phone||'').replace(/\\D/g,'');if(p)byPhone[p]=t;});
-  target.querySelectorAll('.therapist-link').forEach(function(card){const href=card.getAttribute('href')||'',m=href.match(/wa\\.me\\/(\\d+)/),p=m?m[1]:'';const t=byPhone[p];if(!t)return;
+ function normPhone(v){let p=String(v||'').replace(/\D/g,'');if(p.charAt(0)==='0')p='62'+p.slice(1);return p;}
+ function apply(rows){const byPhone=Object.create(null);(rows||[]).forEach(function(t){const p=normPhone(t.phone);if(p)byPhone[p]=t;});
+  target.querySelectorAll('.therapist-link').forEach(function(card){const href=card.getAttribute('href')||'',m=href.match(/wa\.me\/(\d+)/),p=m?m[1]:'';const t=byPhone[normPhone(p)];if(!t)return;
    card.classList.toggle('is-service-active',!!t.service_enabled);card.classList.toggle('is-service-inactive',!t.service_enabled);
    const lamp=card.querySelector('.lamp-housing');if(lamp)lamp.setAttribute('aria-label',t.service_enabled?'Status layanan aktif':'Status layanan dinonaktifkan sementara');
    const green=card.querySelector('.lamp-green'),red=card.querySelector('.lamp-red');if(green)green.title=t.service_enabled?'Layanan aktif':'';if(red)red.title=t.service_enabled?'':'Layanan dinonaktifkan sementara';
