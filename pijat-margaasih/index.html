@@ -536,6 +536,37 @@ header,header *,#site-nav,#site-nav *,#kontak .therapist-list,#kontak .therapist
 #meta-video-preview video[hidden]{display:none!important}
 @media(max-width:700px){#meta-lamp-contacts .therapist-list{grid-template-columns:1fr}}
 
+/* MODUL LAMPU 3D — dudukan mekanis hanya di panel Meta Ads */
+#meta-lamp-contacts .status-lamps{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ margin-left:auto!important;padding:0!important;min-width:0!important;
+}
+#meta-lamp-contacts .lamp-housing{
+ position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:9px;
+ padding:8px 11px;border:1px solid #6e9bb6;border-radius:11px;
+ background:linear-gradient(155deg,#40556b 0%,#172b42 28%,#081526 72%,#31465d 100%);
+ box-shadow:inset 0 2px 3px #d9f7ff35,inset 0 -4px 7px #000b,0 4px 9px #0008,0 0 0 2px #071426;
+}
+#meta-lamp-contacts .lamp-housing:before{
+ content:"";position:absolute;inset:3px;border:1px solid #b5eaff25;border-radius:7px;
+ background:linear-gradient(180deg,#ffffff0b,transparent 45%);pointer-events:none;z-index:-1;
+}
+#meta-lamp-contacts .lamp-housing .lamp{
+ position:relative;display:block!important;width:13px!important;height:13px!important;
+ min-width:13px!important;flex:0 0 13px!important;border-radius:50%;
+ border:2px solid #0a1524;box-shadow:inset 0 2px 3px #fff8,inset 0 -3px 4px #0009,0 0 0 2px #607c94;
+ animation:none!important;transition:none!important;transform:none!important;
+}
+#meta-lamp-contacts .lamp-housing .lamp-green{
+ background:radial-gradient(circle at 35% 28%,#d9ffe4 0 9%,#42f58a 30%,#08783c 76%);
+ box-shadow:inset 0 2px 3px #fff9,inset 0 -3px 4px #00401e,0 0 0 2px #607c94,0 0 9px #28ed79a8;
+}
+#meta-lamp-contacts .lamp-housing .lamp-red{
+ background:radial-gradient(circle at 35% 28%,#ffe1e1 0 9%,#ff6666 30%,#9b171e 76%);
+ box-shadow:inset 0 2px 3px #fff9,inset 0 -3px 4px #4b0508,0 0 0 2px #607c94,0 0 9px #ff46468c;
+}
+@media(max-width:420px){#meta-lamp-contacts .lamp-housing{padding:7px 8px;gap:8px}}
+
 </style>
 
 <script type="application/ld+json">
@@ -836,7 +867,7 @@ body.meta-ads-modal-open{overflow:hidden}
     var lamps=document.createElement('span');
     lamps.className='status-lamps';
     lamps.setAttribute('aria-label','Lampu status: hijau dan merah');
-    lamps.innerHTML='<i class="lamp lamp-green" title="Hijau: aktif"></i><i class="lamp lamp-red" title="Merah: nonaktif"></i>';
+    lamps.innerHTML='<span class="lamp-housing" aria-label="Modul lampu indikator"><i class="lamp lamp-green" title="Hijau: aktif"></i><i class="lamp lamp-red" title="Merah: nonaktif"></i></span>';
     var arrow=copy.querySelector('.arrow');
     copy.insertBefore(lamps,arrow||null);
     list.appendChild(copy);
