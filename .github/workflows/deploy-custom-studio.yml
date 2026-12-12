@@ -11,6 +11,7 @@ on:
       - "assets/**"
       - "custom-studio/**"
       - "pijat-margaasih/**"
+      - "birthday-ahmad-sopian/**"
       - ".github/workflows/deploy-custom-studio.yml"
   workflow_dispatch:
 
@@ -44,6 +45,7 @@ jobs:
           mkdir -p _site
           cp -a index.html studio.html workspace.html ai-gateway.html assets custom-studio _site/
           cp -a pijat-margaasih _site/
+          cp -a birthday-ahmad-sopian _site/
           test -s _site/index.html
           test -s _site/studio.html
           test -s _site/workspace.html
@@ -52,6 +54,7 @@ jobs:
           test -s _site/custom-studio/project-memory/index.html
           test -s _site/custom-studio/creative-suite-agent/index.html
           test -s _site/pijat-margaasih/index.html
+          test -s _site/birthday-ahmad-sopian/index.html
 
       - name: Upload complete website
         uses: actions/upload-pages-artifact@v3
