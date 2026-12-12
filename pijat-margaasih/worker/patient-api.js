@@ -107,6 +107,10 @@ export default {
     await env.DB.prepare("DELETE FROM pm_sessions WHERE user_id=?").bind(user.id).run();
     return json({ok:true,message:"Password berubah. Silakan login kembali."},200,headers);
    }
+   if(path==="/api/public/therapist-status"&&req.method==="GET"){
+    const rows=await env.DB.prepare("SELECT username,display_name,phone,service_enabled FROM pm_users WHERE role='therapist' ORDER BY display_name").all();
+    return json({therapists:(rows.results||[]).map(x=>({username:x.username,display_name:x.display_name,phone:x.phone,service_enabled:Number(x.service_enabled)!==0}))},200,headers);
+   }
    if(path==="/api/therapists"&&req.method==="GET"){
     const rows=await env.DB.prepare("SELECT id,username,display_name,phone FROM pm_users WHERE role='therapist' AND active=1 ORDER BY display_name").all();
     return json({therapists:rows.results},200,headers);
@@ -145,9 +149,25 @@ export default {
     await env.DB.prepare("INSERT INTO pm_audit_log(actor_user_id,action,patient_id) VALUES(?,?,?)").bind(user.id,"patient.update",m[1]).run();
     return json({ok:true},200,headers);
    }
+   if(path==="/api/admin/therapists/status"&&req.method==="GET"){
+    if(user.role!=="admin")return json({error:"Khusus admin."},403,headers);
+    const rows=await env.DB.prepare("SELECT id,username,display_name,phone,service_enabled FROM pm_users WHERE role='therapist' ORDER BY display_name").all();
+    return json({therapists:(rows.results||[]).map(x=>({...x,service_enabled:Number(x.service_enabled)!==0}))},200,headers);
+   }
+   const serviceMatch=path.match(/^\\/api\\/admin\\/therapists\\/([^/]+)\\/service$/);
+   if(serviceMatch&&req.method==="PATCH"){
+    if(user.role!=="admin")return json({error:"Khusus admin."},403,headers);
+    const d=await body(req);
+    if(typeof d.service_enabled!=="boolean")return json({error:"service_enabled harus true atau false."},400,headers);
+    const target=await env.DB.prepare("SELECT id,role FROM pm_users WHERE id=?").bind(serviceMatch[1]).first();
+    if(!target||target.role!=="therapist")return json({error:"Terapis tidak ditemukan."},404,headers);
+    await env.DB.prepare("UPDATE pm_users SET service_enabled=?,updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=?").bind(d.service_enabled?1:0,target.id).run();
+    await env.DB.prepare("INSERT INTO pm_audit_log(actor_user_id,action,detail) VALUES(?,?,?)").bind(user.id,d.service_enabled?"therapist.service_enabled":"therapist.service_disabled",target.id).run();
+    return json({ok:true,service_enabled:d.service_enabled},200,headers);
+   }
    if(path==="/api/admin/users"&&req.method==="GET"){
     if(user.role!=="admin")return json({error:"Khusus admin."},403,headers);
-    const rows=await env.DB.prepare("SELECT id,username,display_name,role,phone,active,must_change_password FROM pm_users ORDER BY role,display_name").all();
+    const rows=await env.DB.prepare("SELECT id,username,display_name,role,phone,active,must_change_password,service_enabled FROM pm_users ORDER BY role,display_name").all();
     return json({users:rows.results},200,headers);
    }
    if(path==="/api/admin/users/password"&&req.method==="POST"){
