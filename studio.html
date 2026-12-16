@@ -445,12 +445,19 @@ if(window.top===window.self && sessionStorage.getItem('nrd_studio_access')!=='ok
   if(/(bantuan|bisa apa|fitur|help)/.test(q))return 'Aku bisa membantu: 1) analisis ide dan genre, 2) Character DNA dan konsistensi, 3) Environment DNA, 4) storyboard hingga 30 scene, 5) prompt gambar dan video, 6) dialog bahasa Indonesia, 7) negative prompt dan kontinuitas. Coba tulis: “buat storyboard 6 scene dari ide proyek saya”.';
   return 'Aku sudah membaca pesanmu. Untuk hasil yang lebih tepat, tulis kebutuhan secara spesifik—misalnya “buat prompt video 10 detik”, “susun Character DNA”, atau “buat storyboard 8 scene”.\n\nCatatan: mode lokal ini membuat bantuan produksi berbasis aturan dan konteks formulir, bukan model LLM. Untuk percakapan AI generatif sungguhan, hubungkan backend aman melalui Universal AI Gateway.';
  };
+ const chatHistory=[];
  async function remoteAnswer(raw){
   const base=(localStorage.getItem('nrd_gateway_backend')||'').trim().replace(/\/+$/,'');
   if(!base)return null;
-  const c=context(),brief='Kamu adalah Minami, asisten produksi profesional NamiRayDigitals. Jawab dalam bahasa Indonesia yang natural, langsung, dan praktis. Prioritaskan konsistensi wajah, rambut, kostum, proporsi, suara, lokasi, properti, dan kontinuitas antar-scene. Jangan mengaku melakukan tindakan yang belum dilakukan.\nKonteks proyek aktif:\n'+JSON.stringify(c)+'\n\nPesan pengguna:\n'+raw;
-  const response=await fetch(base+'/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider:'gemini',model:'gemini-2.5-flash',brief:'Jenis pekerjaan: Minami Studio Assistant\n\n'+brief})});
-  const data=await response.json();if(!response.ok)throw new Error(data.error||'Gateway gagal');return data.text||null;
+  const c=context();
+  const history=chatHistory.slice(-12);
+  const response=await fetch(base+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:raw,history,context:{project:c.project,story:c.idea,characters:get('charOut'),continuity:'Jaga konsistensi wajah, rambut, kostum, proporsi, suara, lokasi, properti, pencahayaan, dan screen direction antar-scene. Visual: '+c.style+'. Durasi: '+c.duration+'. Rasio: '+c.ratio}})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||'AI Gateway gagal ('+response.status+')');
+  const reply=String(data.reply||'').trim();if(!reply)throw new Error('Model tidak mengembalikan jawaban.');
+  chatHistory.push({role:'user',content:raw},{role:'assistant',content:reply});
+  if(chatHistory.length>24)chatHistory.splice(0,chatHistory.length-24);
+  return reply;
  }
  let busy=false;
  const submit=async()=>{
@@ -473,8 +480,10 @@ if(window.top===window.self && sessionStorage.getItem('nrd_studio_access')!=='ok
   recognition.onend=()=>{panel.classList.remove('nrd-listening');mic.textContent='🎙';if(state.textContent==='MINAMI SEDANG MENDENGARKAN…')state.textContent='ONLINE · MODE PRODUKSI LOKAL';};
   mic.addEventListener('click',()=>{try{recognition.start();}catch(e){state.textContent='MIKROFON SEDANG AKTIF';}});
  }
- const setup=document.createElement('a');setup.href='./ai-gateway.html';setup.textContent='⚙ Hubungkan AI';setup.style.cssText='display:inline-block;margin:6px 0 0 8px;padding:7px 10px;border:1px solid #35cfff;border-radius:12px;color:#b8f6ff;text-decoration:none;font-size:11px';
- const intro=document.createElement('span');intro.className='nrd-assistant-msg';intro.textContent='Minami: Hai! Aku siap membantu produksi. Aku dapat membaca konteks formulir Studio dan menyusun storyboard, DNA karakter, serta prompt. Mode lokal gratis aktif.';log.appendChild(intro);log.appendChild(setup);
+ const setup=document.createElement('a');setup.href='#';setup.textContent='⚙ Hubungkan AI';setup.style.cssText='display:inline-block;margin:6px 0 0 8px;padding:7px 10px;border:1px solid #35cfff;border-radius:12px;color:#b8f6ff;text-decoration:none;font-size:11px';
+ setup.addEventListener('click',async e=>{e.preventDefault();const current=localStorage.getItem('nrd_gateway_backend')||'';const entered=window.prompt('Masukkan URL Cloudflare Worker AI Gateway NamiRayDigitals (contoh: https://nama-worker.nama-akun.workers.dev)',current);if(entered===null)return;const base=entered.trim().replace(/\/+$/,'');if(!base){localStorage.removeItem('nrd_gateway_backend');state.textContent='MODE LOKAL · URL AI DIHAPUS';return;}try{state.textContent='MEMERIKSA AI GATEWAY…';const check=await fetch(base+'/health');const data=await check.json();if(!check.ok||!data.ok)throw Error(data.error||'Worker belum aktif');localStorage.setItem('nrd_gateway_backend',base);chatHistory.length=0;state.textContent='ONLINE · '+(data.service||'AI GATEWAY');setup.textContent='✓ AI Terhubung';}catch(err){state.textContent='GAGAL TERHUBUNG · PERIKSA URL / WORKER';window.alert('AI Gateway belum dapat dihubungi. Pastikan Worker sudah di-deploy dan URL benar.\n\n'+err.message);}});
+ if(localStorage.getItem('nrd_gateway_backend'))setup.textContent='⚙ AI Gateway tersimpan · Ubah';
+ const intro=document.createElement('span');intro.className='nrd-assistant-msg';intro.textContent='Minami: Hai! Aku siap membantu produksi. Hubungkan Cloudflare AI Gateway untuk percakapan AI generatif; tanpa koneksi, mode lokal tetap tersedia.';log.appendChild(intro);log.appendChild(setup);
 })();
 </script>
 <script id="nrd-minami-autonomous-creative-director-v1">
