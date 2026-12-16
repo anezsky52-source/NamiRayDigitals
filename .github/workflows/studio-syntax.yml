@@ -24,7 +24,6 @@ jobs:
               pathlib.Path("studio.html"),
               pathlib.Path("custom-studio/minami-ai/index.html"),
               pathlib.Path("custom-studio/ai-generator/index.html"),
-              pathlib.Path("backend/cloudflare-worker.js"),
           ]
           errors = []
           for path in paths:
@@ -46,6 +45,16 @@ jobs:
                       errors.append(f"{path}, inline script {number}:\n{result.stderr}")
                   else:
                       print(f"PASS syntax: {path} script {number}")
+          backend = pathlib.Path("backend/cloudflare-worker.js")
+          if not backend.exists():
+              errors.append(f"Missing expected JavaScript file: {backend}")
+          else:
+              result = subprocess.run(["node", "--check", str(backend)], capture_output=True, text=True)
+              if result.returncode:
+                  errors.append(f"{backend}:\\n{result.stderr}")
+              else:
+                  print(f"PASS syntax: {backend}")
+
           required = {
               "custom-studio/project-memory/index.html": [
                   'id="projects"', 'id="characters"', 'id="environments"',
