@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#06132f"/><stop offset=".58" stop-color="#263e69"/><stop offset="1" stop-color="#e18cae"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#263f69"/><stop offset="1" stop-color="#07152d"/></linearGradient>
+ <linearGradient id="fuji" x2=".15" y2="1"><stop stop-color="#f5e9f3"/><stop offset=".32" stop-color="#9aaed0"/><stop offset="1" stop-color="#354b70"/></linearGradient>
+ <linearGradient id="glow" x2="0" y2="1"><stop stop-color="#ffd9e9" stop-opacity=".65"/><stop offset="1" stop-color="#ffd9e9" stop-opacity="0"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="22"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<circle cx="1210" cy="205" r="115" fill="#ffd9e9" opacity=".35" filter="url(#blur)"/><circle cx="1210" cy="205" r="68" fill="#ffe5ef" opacity=".7"/>
+<path d="M0 520 L250 390 390 465 700 170 960 470 1120 360 1400 510 1600 410 V650 H0Z" fill="#263d63" opacity=".75"/>
+<path d="M440 540 L700 210 950 540Z" fill="url(#fuji)"/><path d="M618 316 L700 210 784 318 744 300 716 326 687 299 660 326Z" fill="#fff4f7" opacity=".9"/>
+<path d="M0 555 Q280 490 520 570 T1040 555 T1600 545 V900 H0Z" fill="url(#water)"/>
+<path d="M0 660 Q300 625 590 665 T1160 652 T1600 660" stroke="#f3b8d1" stroke-opacity=".32" stroke-width="4" fill="none"/>
+<g opacity=".7" stroke="#ffc6df" stroke-width="3"><path d="M820 690h360M900 725h470M740 760h570M1020 800h390"/></g>
+<!-- distant Japanese pagoda -->
+<g transform="translate(1280 420)" fill="#172846" stroke="#f1b4d0" stroke-opacity=".45" stroke-width="3">
+ <path d="M-100 15 L0 -30 100 15 78 25 H-78Z"/><path d="M-78 55 L0 15 78 55 58 65 H-58Z"/><path d="M-55 95 L0 65 55 95 40 105 H-40Z"/>
+ <path d="M-55 15 V125 H55 V15 M-38 65 V125 M38 65 V125" fill="#101d38"/>
+ <path d="M0 -30 V-88" stroke-width="5"/><path d="M-15 -88 H15" stroke-width="4"/>
+</g>
+<!-- torii silhouette -->
+<g transform="translate(300 600)" fill="#8e365d" opacity=".85"><path d="M-10 0H10V210H-10ZM190 0H210V210H190Z"/><path d="M-65 -12 Q100 -50 265 -12 L250 8 Q100 -10 -50 8Z"/><path d="M-35 25 Q100 2 235 25 L225 42 Q100 25 -25 42Z"/></g>
+<!-- sakura branch -->
+<g fill="none" stroke="#17233f" stroke-width="12" stroke-linecap="round"><path d="M0 70 Q180 100 315 205 T560 250"/><path d="M170 120 Q190 40 260 15 M300 200 Q365 120 420 110 M390 225 Q450 205 490 155"/></g>
+<g fill="#f5b4d0" opacity=".88"><g><ellipse cx="180" cy="75" rx="24" ry="13" transform="rotate(-25 180 75)"/><ellipse cx="205" cy="54" rx="23" ry="13" transform="rotate(25 205 54)"/><ellipse cx="228" cy="79" rx="24" ry="13" transform="rotate(75 228 79)"/><circle cx="205" cy="75" r="8" fill="#ffe8f2"/></g><g transform="translate(350 130)"><ellipse rx="24" ry="13" transform="rotate(-25)"/><ellipse cx="25" cy="-20" rx="23" ry="13" transform="rotate(25 25 -20)"/><ellipse cx="47" cy="5" rx="24" ry="13" transform="rotate(75 47 5)"/><circle cx="25" cy="0" r="8" fill="#ffe8f2"/></g><g transform="translate(470 170)"><ellipse rx="24" ry="13"/><ellipse cx="22" cy="-20" rx="23" ry="13"/><ellipse cx="44" cy="5" rx="24" ry="13"/><circle cx="22" cy="0" r="8" fill="#ffe8f2"/></g></g>
+<rect width="1600" height="900" fill="url(#glow)" opacity=".14"/>
+</svg>
