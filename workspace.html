@@ -49,7 +49,7 @@
 <style>.workspace-gate-minami{filter:url(#nrdMinamiSharpen) contrast(1.08) saturate(1.06) drop-shadow(0 0 20px #29dfff66)!important;image-rendering:auto!important;backface-visibility:hidden}</style>
 <header class="top">
 <a class="brand" href="./index.html"><span class="mark">N</span><span>NamiRayDigitals<small>UNIFIED CREATIVE WORKSPACE</small></span></a>
-<div class="top-right"><span class="status">● Satu ruang kerja · Free-first</span><a href="./index.html">Beranda</a><button id="installApp" type="button" hidden>＋ Instal aplikasi</button><button id="reload" type="button">↻ Muat ulang</button></div>
+<div class="top-right"><span class="status">● Satu ruang kerja · Free-first</span><a href="./index.html">Beranda</a><button id="installApp" type="button">＋ Pasang aplikasi</button><button id="reload" type="button">↻ Muat ulang</button></div>
 </header>
 <div id="nrdWorkspaceGate" role="dialog" aria-modal="true" aria-labelledby="nrdWorkspaceGateTitle">
   <form id="nrdWorkspaceGateForm" class="workspace-gate-card">
@@ -88,8 +88,8 @@
 <script>
 let nrdInstallPrompt=null;
 const installButton=document.getElementById('installApp');
-window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();nrdInstallPrompt=event;installButton.hidden=false;});
-installButton.addEventListener('click',async()=>{if(!nrdInstallPrompt){alert('Gunakan menu Chrome ⋮ lalu pilih Tambahkan ke layar utama atau Instal aplikasi.');return;}nrdInstallPrompt.prompt();await nrdInstallPrompt.userChoice;nrdInstallPrompt=null;installButton.hidden=true;});
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();nrdInstallPrompt=event;installButton.textContent='＋ Instal aplikasi';});
+installButton.addEventListener('click',async()=>{if(!nrdInstallPrompt){alert('Untuk memasang aplikasi: buka halaman ini langsung di Google Chrome, tekan ⋮ di kanan atas, lalu pilih Tambahkan ke layar utama atau Instal aplikasi. Jika pilihan belum ada, muat ulang halaman dan coba lagi.');return;}nrdInstallPrompt.prompt();await nrdInstallPrompt.userChoice;nrdInstallPrompt=null;installButton.hidden=true;});
 window.addEventListener('appinstalled',()=>{installButton.hidden=true;nrdInstallPrompt=null;});
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(error=>console.warn('PWA service worker:',error)));}
 const modules={
