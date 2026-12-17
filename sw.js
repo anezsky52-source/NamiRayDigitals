@@ -1,7 +1,7 @@
 const CACHE_NAME='namiraydigitals-studio-v1';
 const BASE='/NamiRayDigitals/';
 const APP_SHELL=[
-  BASE+'studio.html',
+  BASE+'workspace.html',
   BASE+'manifest.webmanifest',
   BASE+'assets/nrd-app-icon.svg',
   BASE+'assets/minami-character.webp',
@@ -25,7 +25,7 @@ self.addEventListener('fetch',event=>{
       return response;
     }).catch(async()=>{
       const cached=await caches.match(req);
-      return cached||caches.match(BASE+'studio.html');
+      return cached||caches.match(BASE+'workspace.html');
     }));
     return;
   }
