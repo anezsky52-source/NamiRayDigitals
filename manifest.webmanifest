@@ -1,0 +1,32 @@
+{
+  "id": "/NamiRayDigitals/studio.html",
+  "name": "NamiRayDigitals Studio",
+  "short_name": "NamiRay Studio",
+  "description": "Create - Generate - Inspire. NamiRayDigitals Custom Studio dengan Minami AI Assistant.",
+  "lang": "id",
+  "start_url": "/NamiRayDigitals/studio.html",
+  "scope": "/NamiRayDigitals/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#020817",
+  "theme_color": "#0b1020",
+  "icons": [
+    {
+      "src": "/NamiRayDigitals/assets/nrd-app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Buka Studio",
+      "short_name": "Studio",
+      "url": "/NamiRayDigitals/studio.html"
+    }
+  ]
+}
