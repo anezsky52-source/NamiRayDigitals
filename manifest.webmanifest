@@ -1,19 +1,45 @@
 {
- "id":"/NamiRayDigitals/workspace.html",
- "name":"NamiRayDigitals Studio",
- "short_name":"NRD Studio",
- "description":"Create - Generate - Inspire. NamiRayDigitals Custom Studio dengan Minami AI Assistant.",
- "lang":"id",
- "start_url":"/NamiRayDigitals/workspace.html#studio",
- "scope":"/NamiRayDigitals/",
- "display":"standalone",
- "display_override":["standalone","minimal-ui"],
- "orientation":"any",
- "background_color":"#020817",
- "theme_color":"#0b1020",
- "icons":[
-  {"src":"/NamiRayDigitals/assets/nrd-studio-icon-192.jpg?v=4","sizes":"192x192","type":"image/jpeg","purpose":"any"},
-  {"src":"/NamiRayDigitals/assets/nrd-studio-icon-192.jpg?v=4","sizes":"192x192","type":"image/jpeg","purpose":"maskable"}
- ],
- "shortcuts":[{"name":"Buka Studio","short_name":"Studio","url":"/NamiRayDigitals/workspace.html#studio","icons":[{"src":"/NamiRayDigitals/assets/nrd-studio-icon-192.jpg?v=4","sizes":"192x192","type":"image/jpeg"}]}]
+  "id": "/NamiRayDigitals/workspace.html",
+  "name": "NamiRayDigitals Studio",
+  "short_name": "NRD Studio",
+  "description": "Create - Generate - Inspire. NamiRayDigitals Custom Studio dengan Minami AI Assistant.",
+  "lang": "id",
+  "start_url": "/NamiRayDigitals/workspace.html?entry=1#studio",
+  "scope": "/NamiRayDigitals/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#020817",
+  "theme_color": "#0b1020",
+  "icons": [
+    {
+      "src": "/NamiRayDigitals/assets/nrd-studio-icon-192.jpg?v=4",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "/NamiRayDigitals/assets/nrd-studio-icon-192.jpg?v=4",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Masuk Studio",
+      "short_name": "Studio",
+      "url": "/NamiRayDigitals/workspace.html?entry=1#studio",
+      "icons": [
+        {
+          "src": "/NamiRayDigitals/assets/nrd-studio-icon-192.jpg?v=4",
+          "sizes": "192x192",
+          "type": "image/jpeg"
+        }
+      ]
+    }
+  ]
 }
