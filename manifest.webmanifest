@@ -7,32 +7,23 @@
   "start_url": "/NamiRayDigitals/workspace.html#studio",
   "scope": "/NamiRayDigitals/",
   "display": "standalone",
-  "display_override": [
-    "standalone",
-    "minimal-ui"
-  ],
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
   "background_color": "#020817",
   "theme_color": "#0b1020",
   "icons": [
     {
-      "src": "/NamiRayDigitals/assets/nrd-app-icon.svg",
-      "sizes": "192x192",
+      "src": "/NamiRayDigitals/assets/nrd-app-icon.svg?v=3",
+      "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
-    },
-    {
-      "src": "/NamiRayDigitals/assets/nrd-app-icon.svg",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
     }
   ],
   "shortcuts": [
     {
       "name": "Buka Studio",
       "short_name": "Studio",
-      "url": "/NamiRayDigitals/studio.html"
+      "url": "/NamiRayDigitals/workspace.html#studio"
     }
   ]
 }
