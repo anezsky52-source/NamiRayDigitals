@@ -1,4 +1,4 @@
-const CACHE_NAME='namiraydigitals-studio-v3';
+const CACHE_NAME='namiraydigitals-studio-v4';
 const BASE='/NamiRayDigitals/';
 const APP_SHELL=[BASE+'workspace.html',BASE+'manifest.webmanifest',BASE+'assets/nrd-app-icon.svg'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()));});
