@@ -68,7 +68,7 @@
 <aside class="side">
 <div class="side-title">Creative Workspace</div>
 <nav class="nav" id="nav">
-<button data-key="studio" class="active"><span class="ico">✧</span><span class="label">Custom Studio</span></button>
+<button data-key="studio" class="active"><span class="ico">✧</span><span class="label">NamiRayDigitals Studio</span></button>
 <button data-key="production"><span class="ico">▣</span><span class="label">Production Studio 0.3.1</span></button>
 <button data-key="memory"><span class="ico">◈</span><span class="label">Project Memory</span></button>
 <button data-key="agent"><span class="ico">✦</span><span class="label">Creative Suite Agent</span></button>
@@ -93,7 +93,7 @@ installButton.addEventListener('click',async()=>{if(!nrdInstallPrompt){alert('Un
 window.addEventListener('appinstalled',()=>{installButton.hidden=true;nrdInstallPrompt=null;});
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(error=>console.warn('PWA service worker:',error)));}
 const modules={
- studio:{title:'Custom Studio',desc:'Ruang kerja utama untuk produksi kreatif.',url:'./studio.html?embedded=1&v=20261220-nrdmenu1'},
+ studio:{title:'NamiRayDigitals Studio',desc:'Klik menu NamiRayDigitals Studio atau tombol Buka Google Flow untuk membuka Google Flow.',url:'https://flow.google.com/'},
  production:{title:'Production Studio 0.3.1',desc:'Perencanaan produksi dan alur kerja kreatif.',url:'./custom-studio/production/index.html?v=20261130-minami-auto2'},
  memory:{title:'Project Memory & Character Library',desc:'Kelola karakter, environment, continuity, dan timeline proyek.',url:'./custom-studio/project-memory/index.html'},
  agent:{title:'Creative Suite Agent',desc:'Asisten workflow kreatif dan pengembangan prompt.',url:'./custom-studio/creative-suite-agent/index.html'},
@@ -105,8 +105,8 @@ const modules={
 };
 const frame=document.getElementById('module'),loading=document.getElementById('loading'),title=document.getElementById('viewTitle'),desc=document.getElementById('viewDesc'),buttons=[...document.querySelectorAll('[data-key]')];
 let current='studio';
-function openModule(key,updateHash=true){const m=modules[key]||modules.studio;current=modules[key]?key:'studio';buttons.forEach(b=>b.classList.toggle('active',b.dataset.key===current));title.textContent=m.title;desc.textContent=m.desc;loading.classList.remove('hide');frame.src=m.url;if(updateHash)history.replaceState(null,'','#'+current)}
-buttons.forEach(b=>b.addEventListener('click',()=>openModule(b.dataset.key)));
+function openModule(key,updateHash=true){const m=modules[key]||modules.studio;current=modules[key]?key:'studio';buttons.forEach(b=>b.classList.toggle('active',b.dataset.key===current));title.textContent=m.title;desc.textContent=m.desc;if(current==='studio'){loading.classList.add('hide');frame.srcdoc='<div style="min-height:100%;display:grid;place-items:center;background:#0b1120;color:#eaf7ff;font-family:Arial,sans-serif;text-align:center;padding:24px;box-sizing:border-box"><div><div style="font-size:28px;margin-bottom:12px">✧ NamiRayDigitals Studio</div><p>Google Flow siap dibuka di tab baru.</p><a href="https://flow.google.com/" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:12px 20px;border-radius:10px;background:#087cc5;color:white;text-decoration:none;font-weight:bold">BUKA GOOGLE FLOW ↗</a></div></div>';}else{loading.classList.remove('hide');frame.src=m.url;}if(updateHash)history.replaceState(null,'','#'+current)}
+buttons.forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.key;if(key==='studio'){openModule('studio');window.open('https://flow.google.com/','_blank','noopener');}else openModule(key);}));
 frame.addEventListener('load',()=>loading.classList.add('hide'));
 document.getElementById('reload').addEventListener('click',()=>{loading.classList.remove('hide');frame.src=modules[current].url});
 document.getElementById('newTab').addEventListener('click',()=>window.open(modules[current].url,'_blank','noopener'));
