@@ -23,6 +23,20 @@
 .tolkien-entry{border:1px solid #28547b;border-radius:13px;padding:14px;background:#0d2240}.tolkien-entry h3{font-size:16px;margin:0 0 4px;color:#d9f7ff}.tolkien-entry small{color:var(--gold)}.tolkien-entry p{margin:8px 0 0;color:#c1d3e7;font-size:14px}
 .tolkien-note{font-size:13px;color:#e8d8b4;border-left:3px solid #b8934e;padding:8px 12px;margin:16px 0}
 @media(max-width:600px){.tolkien-list{grid-template-columns:1fr}}
+
+.reader-book{margin:26px 0;padding:22px;border:1px solid #b18d4b;border-radius:18px;background:linear-gradient(145deg,#102642,#071326 75%);box-shadow:0 12px 38px #0005}
+.reader-book .book-kicker{color:var(--gold);letter-spacing:.17em;font-size:11px;font-weight:800}
+.reader-book h2{font-size:clamp(23px,4vw,34px);line-height:1.2;margin:8px 0;color:#ffe8b0}
+.reader-book .book-lead{color:#c6d8ea;font-size:15px;max-width:850px}
+.reader-chapter{margin:13px 0;border:1px solid #2b5d82;border-radius:13px;background:#091a31;overflow:hidden}
+.reader-chapter summary{padding:15px 17px;cursor:pointer;color:#dff8ff;font-weight:750;list-style:none}
+.reader-chapter summary::-webkit-details-marker{display:none}
+.reader-chapter summary:after{content:'＋';float:right;color:var(--gold)}
+.reader-chapter[open] summary:after{content:'−'}
+.reader-chapter .chapter-body{padding:0 17px 17px;color:#c8d7e8;font-size:14px}
+.reader-chapter .chapter-body p{margin:9px 0;line-height:1.8}
+.reader-chapter .chapter-body h4{color:var(--gold);margin:16px 0 4px}
+.reader-meta{font-size:12px;color:#92b4ce}
 </style>
 </head>
 <body><main class="wrap">
@@ -37,7 +51,87 @@
 <section id="tolkien-library" aria-label="Koleksi J R R Tolkien">
   <div class="tolkien-head"><h2>J.R.R. Tolkien — Katalog Karya & Cerita</h2><button class="tolkien-btn" type="button" onclick="toggleTolkien()">Tutup ✕</button></div>
   <p class="tolkien-intro">Katalog ini mencakup karya fiksi utama, kisah Middle-earth, cerita pendek, puisi naratif, dan karya anumerta yang disunting atau dihimpun oleh editor. Ringkasan di bawah ditulis khusus untuk perpustakaan ini; bukan teks asli atau pengganti buku.</p>
-  <div class="section-title"><h2>Middle-earth dan legendarium</h2><small>Fantasi epik</small></div>
+  
+<section class="reader-book" id="arda-chronicle">
+  <div class="book-kicker">NASKAH SEJARAH · EDISI PENGANTAR</div>
+  <h2>Sejarah Arda dan Dunia Middle-earth</h2>
+  <p class="book-lead">Kronik pengantar ini disusun seperti buku sejarah: dimulai dari asal-usul alam semesta, pembentukan dunia, kebangkitan bangsa-bangsa, pergantian zaman, hingga lahirnya kerajaan-kerajaan manusia. Uraian berikut merupakan ringkasan dan penjelasan orisinal berdasarkan dunia fiksi yang dibangun J.R.R. Tolkien, bukan teks novel asli.</p>
+  <p class="reader-meta">Panduan kronologis · 7 bab · Dapat dibaca berurutan · Buka setiap bab untuk membaca</p>
+  <details class="reader-chapter" open>
+    <summary>Bab I — Musik Agung dan Awal Mula Arda</summary>
+    <div class="chapter-body">
+      <p>Jauh sebelum matahari terbit di langit dan sebelum daratan memiliki nama, kisah Arda bermula dari Eru Ilúvatar, Sang Pencipta. Dalam gambaran kosmologi Tolkien, penciptaan tidak diawali oleh peperangan atau perebutan wilayah, melainkan oleh sebuah rancangan besar yang dinyatakan melalui musik. Ilúvatar menghadirkan para Ainur, roh-roh agung yang memahami bagian-bagian berbeda dari kehendak penciptaan.</p>
+      <p>Ilúvatar mengajarkan tema musik kepada para Ainur. Masing-masing mengembangkan melodi sesuai pemahamannya, hingga tercipta suatu keselarasan yang luas. Namun Melkor, yang memiliki daya dan pengetahuan besar, berusaha memasukkan kehendaknya sendiri. Ia menginginkan kemegahan yang berasal dari dirinya, bukan dari kesatuan rancangan. Ketegangan antara harmoni dan kesombongan ini menjadi bayangan awal konflik yang kelak mewarnai sejarah dunia.</p>
+      <p>Musik itu kemudian diperlihatkan sebagai penglihatan tentang dunia yang mungkin diwujudkan. Ilúvatar memberi keberadaan kepada penglihatan tersebut, dan para Ainur yang memilih memasuki dunia menjadi kekuatan yang kelak dikenal sebagai Valar dan Maiar. Mereka bekerja membentuk Arda: menata daratan, lautan, udara, cahaya, serta tempat-tempat yang akan dihuni makhluk hidup.</p>
+      <p>Melkor menentang pekerjaan itu berulang kali. Karena itu, pembentukan dunia bukanlah proses damai tanpa gangguan, melainkan sejarah panjang pembangunan dan perusakan. Para Valar menata dunia, sementara Melkor berusaha menguasainya. Dari awal inilah muncul salah satu tema utama legendarium: dunia dapat memiliki keindahan besar, tetapi keindahan itu selalu rentan terhadap hasrat untuk mendominasi.</p>
+      <h4>Makna sejarah bab ini</h4>
+      <p>Awal Arda menetapkan latar bagi seluruh zaman berikutnya. Konflik antara penciptaan dan penguasaan, kebebasan dan keserakahan, akan muncul kembali dalam bentuk kerajaan, perang, cincin kekuasaan, dan pilihan pribadi para tokohnya.</p>
+    </div>
+  </details>
+  <details class="reader-chapter">
+    <summary>Bab II — Para Valar, Dua Pohon, dan Kebangkitan Bangsa Elf</summary>
+    <div class="chapter-body">
+      <p>Para Valar membangun kediaman di Aman, wilayah di Barat yang kelak dikenal sebagai Tanah Abadi. Di sana mereka menciptakan tempat perlindungan dan menata kehidupan dunia. Setelah masa-masa awal yang penuh pergolakan, cahaya Dua Pohon Valinor menerangi negeri para Valar: Telperion memancarkan cahaya keperakan, sedangkan Laurelin bersinar keemasan. Cahaya keduanya menjadi penanda zaman sebelum matahari dan bulan.</p>
+      <p>Di bagian timur Middle-earth, jauh dari perlindungan Aman, bangsa Elf terbangun di dekat perairan Cuiviénen. Mereka adalah Anak-Anak Ilúvatar yang pertama hadir di dunia. Para Elf memiliki hubungan mendalam dengan bahasa, ingatan, seni, dan keindahan alam. Kabar tentang mereka mendorong para Valar untuk bertindak, sebab Melkor masih menjadi ancaman bagi kebebasan mereka.</p>
+      <p>Para Valar mengundang bangsa Elf untuk datang ke Aman. Sebagian menerima panggilan itu dan memulai perjalanan panjang ke Barat; sebagian lain memilih tinggal di Middle-earth. Perjalanan tersebut membentuk perbedaan kelompok dan tradisi di antara bangsa Elf. Mereka yang mencapai Aman memperoleh pengetahuan dan keterampilan yang berkembang pesat, sementara mereka yang tinggal di Timur membangun sejarah sendiri di bawah langit Middle-earth.</p>
+      <p>Di antara kaum Noldor, Fëanor tumbuh sebagai pengrajin dan pemikir yang luar biasa. Ia menciptakan Silmaril, tiga permata yang menyimpan cahaya Dua Pohon. Permata itu menjadi benda yang sangat berharga, tetapi juga memicu kecemburuan dan ambisi. Melkor menyebarkan kebohongan, merusak kepercayaan di antara para Elf, lalu mencuri Silmaril setelah menghancurkan Dua Pohon dengan bantuan Ungoliant.</p>
+      <p>Kesedihan dan kemarahan mendorong Fëanor bersumpah untuk merebut kembali permata tersebut. Sumpah itu mengikat dirinya dan keturunannya pada jalan yang penuh pertumpahan darah. Keputusan kaum Noldor untuk meninggalkan Aman menuju Middle-earth membuka babak baru yang dikenal sebagai Zaman Pertama.</p>
+    </div>
+  </details>
+  <details class="reader-chapter">
+    <summary>Bab III — Zaman Pertama: Silmaril, Kerajaan Elf, dan Perang Melawan Morgoth</summary>
+    <div class="chapter-body">
+      <p>Setelah kembali ke Middle-earth, Fëanor dan para pengikutnya menghadapi konsekuensi dari pemberontakan mereka. Perpecahan, persaingan, dan sumpah Silmaril membuat hubungan antarkelompok Elf menjadi rapuh. Di wilayah Beleriand, kerajaan-kerajaan Elf tumbuh dengan pusat kekuasaan, benteng, kota tersembunyi, serta hubungan yang berbeda dengan bangsa Dwarf dan manusia.</p>
+      <p>Morgoth—nama yang kemudian diberikan kepada Melkor—membangun kekuasaan dari benteng Angband. Ia mengerahkan Orc, Balrog, naga, dan berbagai makhluk yang berada di bawah pengaruhnya. Para penguasa Elf berusaha menahan ancaman itu melalui pertahanan wilayah dan persekutuan. Perang-perang besar berlangsung dalam rentang waktu panjang; kemenangan sesaat tidak pernah menjamin kedamaian yang abadi.</p>
+      <p>Bangsa manusia kemudian memasuki sejarah Beleriand. Mereka tidak memiliki umur panjang seperti Elf, tetapi memiliki kehendak dan pilihan yang dapat mengubah arah peristiwa. Sebagian menjalin persahabatan dengan kerajaan Elf, menjadi sekutu dalam perang, dan memperoleh wilayah untuk dihuni. Hubungan antara manusia dan Elf menjadi salah satu jalinan penting dalam sejarah Zaman Pertama.</p>
+      <p>Kisah Beren dan Lúthien memperlihatkan pertemuan dua dunia tersebut. Beren, seorang manusia, mencintai Lúthien dari kaum Elf. Perjalanan mereka untuk memperoleh Silmaril bukan hanya ujian keberanian, tetapi juga kisah tentang cinta, pengorbanan, dan kemampuan harapan untuk menembus kekuasaan yang tampaknya tidak terkalahkan.</p>
+      <p>Nasib keluarga Húrin menunjukkan sisi lain zaman itu. Túrin, putranya, menjalani hidup yang dihantui perang, keputusan keliru, dan kutukan Morgoth. Sementara itu, kisah Tuor dan kota Gondolin menggambarkan usaha mempertahankan tempat perlindungan terakhir dari pengaruh musuh. Rahasia Gondolin pada akhirnya terbongkar, dan kehancurannya menjadi salah satu pukulan besar bagi bangsa Elf.</p>
+      <p>Perang terakhir melawan Morgoth melibatkan kekuatan dari Barat. Setelah kehancuran besar di Beleriand, Morgoth dikalahkan dan dibuang dari dunia. Namun kemenangan itu dibayar mahal: sebagian besar wilayah Beleriand tenggelam atau berubah, banyak kerajaan lenyap, dan para penyintas harus membangun kehidupan di tempat lain. Zaman Pertama berakhir sebagai masa kepahlawanan sekaligus kehilangan.</p>
+    </div>
+  </details>
+  <details class="reader-chapter">
+    <summary>Bab IV — Zaman Kedua: Númenor dan Cincin Kekuasaan</summary>
+    <div class="chapter-body">
+      <p>Sesudah perang melawan Morgoth, manusia yang setia kepada para Elf memperoleh hadiah berupa pulau Númenor di tengah laut. Bangsa Númenórean berkembang menjadi pelaut, pembangun, cendekiawan, dan penguasa yang kuat. Umur mereka lebih panjang daripada manusia biasa, dan kerajaan mereka memiliki kemampuan besar dalam pelayaran serta pembangunan kota.</p>
+      <p>Kemakmuran perlahan membawa persoalan baru. Sebagian orang Númenor mulai memandang kematian sebagai ketidakadilan dan menginginkan kehidupan tanpa akhir. Ketakutan terhadap kefanaan berubah menjadi ketidakpuasan terhadap batas yang ditetapkan bagi manusia. Perpecahan tumbuh antara mereka yang tetap bersahabat dengan Elf dan mereka yang menolak hubungan tersebut.</p>
+      <p>Pada masa yang sama, Sauron bangkit sebagai penguasa yang cerdik dan manipulatif. Dengan menyamar sebagai pemberi pengetahuan, ia memengaruhi para penguasa dan bangsa-bangsa. Di wilayah Eregion, para pandai besi Elf membuat Cincin-Cincin Kekuasaan. Sauron secara rahasia menempa Cincin Utama untuk mengendalikan cincin lainnya. Rencananya tidak sepenuhnya berhasil, sebab para Elf menyadari bahaya itu dan berusaha menolak kendalinya.</p>
+      <p>Pengaruh Sauron terhadap Númenor mencapai puncak ketika ia menjadi penasihat raja. Ia mendorong penyembahan kekuatan gelap dan ambisi untuk menaklukkan wilayah Barat. Armada Númenor akhirnya berlayar menghadapi Aman. Tindakan itu melanggar batas yang tidak boleh dilampaui manusia, dan pulau Númenor ditelan bencana besar. Kerajaan maritim itu runtuh, sementara para penyintas yang setia melarikan diri ke Middle-earth.</p>
+      <p>Para pengungsi mendirikan kerajaan Arnor dan Gondor. Di penghujung Zaman Kedua, mereka bergabung dengan bangsa Elf dalam Persekutuan Terakhir untuk menghadapi Sauron. Pertempuran besar menjatuhkan penguasa kegelapan itu untuk sementara, tetapi Cincin Utama tidak dimusnahkan. Karena itu, ancaman yang tampak telah berakhir sesungguhnya hanya tertunda.</p>
+    </div>
+  </details>
+  <details class="reader-chapter">
+    <summary>Bab V — Zaman Ketiga: Bilbo, Cincin, dan Perang Cincin</summary>
+    <div class="chapter-body">
+      <p>Zaman Ketiga berlangsung sebagai masa perubahan panjang. Kerajaan-kerajaan manusia mengalami kejayaan dan kemunduran; wilayah-wilayah Elf semakin sepi; para Dwarf mempertahankan kota dan warisan mereka; sementara Shire menjadi tempat tinggal para hobbit yang lebih menyukai kehidupan sederhana. Di balik kehidupan sehari-hari itu, kekuatan Sauron perlahan mengumpulkan pengaruh kembali.</p>
+      <p>Dalam peristiwa yang kelak diceritakan sebagai perjalanan Bilbo Baggins, seorang hobbit meninggalkan rumahnya untuk menemani sekelompok Dwarf menuju Erebor. Mereka ingin merebut kembali kerajaan dan harta yang dikuasai naga Smaug. Perjalanan itu mempertemukan Bilbo dengan berbagai bangsa dan bahaya, sekaligus memperlihatkan bahwa keberanian tidak selalu muncul dari sosok yang paling kuat.</p>
+      <p>Bilbo membawa pulang sebuah cincin yang tampak sederhana, tetapi memiliki sejarah jauh lebih gelap. Bertahun-tahun kemudian, Gandalf menyadari bahwa benda itu adalah Cincin Utama milik Sauron. Frodo Baggins menerima tanggung jawab untuk membawanya keluar dari Shire. Misi tersebut berkembang menjadi perjalanan untuk menghancurkan cincin di tempat asal pembuatannya, Gunung Doom di Mordor.</p>
+      <p>Persekutuan yang dibentuk untuk mendukung Frodo terdiri atas hobbit, manusia, Elf, Dwarf, dan seorang penyihir. Namun perjalanan membuktikan bahwa persatuan tidak mudah dipertahankan. Persekutuan terpecah, kerajaan Rohan dan Gondor menghadapi perang, dan para sahabat Frodo harus mengambil keputusan sendiri. Sam menjadi pendamping terdekat Frodo dalam perjalanan yang semakin berat.</p>
+      <p>Di berbagai wilayah, perlawanan terhadap Sauron memperlihatkan bahwa masa depan tidak ditentukan hanya oleh kekuatan militer. Keberanian para pembela, kesetiaan, belas kasih, dan tindakan kecil memiliki pengaruh besar. Pada akhirnya Cincin dihancurkan, kekuasaan Sauron runtuh, dan Aragorn dinobatkan sebagai raja yang mempersatukan kembali kerajaan manusia.</p>
+      <p>Perang Cincin menutup banyak kisah lama. Para Elf mulai meninggalkan Middle-earth, sementara manusia memasuki masa kepemimpinan baru. Bagi para hobbit, kemenangan tidak menghapus semua luka; mereka harus kembali ke rumah dan memahami perubahan yang dibawa perjalanan panjang tersebut.</p>
+    </div>
+  </details>
+  <details class="reader-chapter">
+    <summary>Bab VI — Zaman Keempat: Zaman Manusia</summary>
+    <div class="chapter-body">
+      <p>Dengan berakhirnya kekuasaan Sauron, Zaman Keempat dimulai sebagai masa dominasi manusia. Kerajaan yang dipimpin Aragorn berusaha memulihkan hubungan antardaerah, memperkuat pemerintahan, dan membangun perdamaian setelah generasi panjang peperangan. Masa ini bukan berarti dunia menjadi tanpa masalah, melainkan menandai peralihan pusat sejarah dari bangsa-bangsa purba kepada manusia.</p>
+      <p>Para Elf yang masih tinggal semakin sedikit dan banyak tokoh dari zaman terdahulu berangkat ke Barat. Para Dwarf melanjutkan kehidupan mereka, tetapi dunia yang mereka kenal terus berubah. Kisah para hobbit pun memasuki masa kenangan: pengalaman mereka menjadi bagian dari sejarah yang diwariskan, sementara Shire kembali menjalani kehidupan yang lebih tenang.</p>
+      <p>Zaman Keempat memiliki arti penting sebagai penutup sebuah era mitologis. Keajaiban tidak lenyap seketika, tetapi semakin menjauh dari kehidupan umum. Dunia bergerak menuju keadaan yang lebih menyerupai sejarah manusia, sehingga kisah-kisah para Elf, cincin, dan kerajaan kuno perlahan menjadi legenda.</p>
+    </div>
+  </details>
+  <details class="reader-chapter">
+    <summary>Bab VII — Bahasa, Peta, Silsilah, dan Cara Membaca Karya Tolkien</summary>
+    <div class="chapter-body">
+      <p>Legendarium Tolkien bukan hanya rangkaian petualangan. Ia dibangun melalui bahasa rekaan, silsilah keluarga, catatan sejarah, peta, lagu, puisi, dan tradisi dari bangsa-bangsa yang berbeda. Bahasa seperti Quenya dan Sindarin memiliki sejarah perkembangan dan hubungan dengan kebudayaan Elf. Nama tempat dan tokoh sering membawa makna yang berkaitan dengan asal-usul atau peristiwa masa lalu.</p>
+      <p>Untuk memahami kisah-kisahnya, pembaca dapat membedakan antara urutan waktu di dalam dunia cerita dan urutan penerbitan buku. The Hobbit terbit lebih dahulu daripada The Lord of the Rings, sementara The Silmarillion diterbitkan setelah Tolkien wafat melalui penyuntingan Christopher Tolkien. Buku-buku anumerta lainnya menghimpun naskah, versi berbeda, dan catatan yang tidak selalu membentuk satu novel utuh.</p>
+      <h4>Jalur membaca yang ramah pembaca baru</h4>
+      <p>Mulailah dengan The Hobbit, kemudian baca The Fellowship of the Ring, The Two Towers, dan The Return of the King. Setelah mengenal tokoh dan dunia Middle-earth, lanjutkan ke The Silmarillion untuk melihat asal-usul dunia dan sejarah zaman yang lebih tua. Unfinished Tales, The Children of Húrin, Beren and Lúthien, The Fall of Gondolin, dan The History of Middle-earth cocok dibaca sebagai pendalaman.</p>
+      <h4>Catatan penyuntingan</h4>
+      <p>Beberapa karya yang terbit setelah wafatnya Tolkien disusun dari manuskrip yang berbeda tahap dan tidak selalu memiliki satu versi final. Karena itu, ringkasan sejarah perlu menjelaskan jika suatu buku merupakan kumpulan naskah, edisi puisi, atau rekonstruksi editorial, bukan memperlakukannya seolah-olah semuanya novel lengkap yang ditulis dan diterbitkan dalam bentuk final oleh Tolkien.</p>
+    </div>
+  </details>
+  <div class="tolkien-note"><b>Catatan:</b> Ini adalah pengantar sejarah fiksi yang dirangkum dan ditulis ulang secara orisinal. Detail dan penafsiran dapat berbeda antarversi manuskrip yang diterbitkan. Untuk membaca karya lengkap, gunakan edisi resmi J.R.R. Tolkien.</div>
+</section>
+\n<div class="section-title"><h2>Middle-earth dan legendarium</h2><small>Fantasi epik</small></div>
   <div class="tolkien-list">
     <article class="tolkien-entry"><h3>The Hobbit</h3><small>1937 · Novel</small><p>Bilbo Baggins, hobbit yang mencintai kehidupan tenang, diajak Gandalf bergabung dengan rombongan para kurcaci untuk merebut kembali harta dan tanah leluhur mereka dari naga Smaug. Perjalanan itu mengubah Bilbo dan mempertemukannya dengan sebuah cincin misterius.</p></article>
     <article class="tolkien-entry"><h3>The Fellowship of the Ring</h3><small>1954 · Bagian pertama The Lord of the Rings</small><p>Frodo mewarisi cincin berbahaya yang harus dihancurkan agar tidak jatuh ke tangan Sauron. Bersama para sahabat dari berbagai bangsa, ia meninggalkan Shire dan memulai perjalanan yang menguji keberanian, kesetiaan, serta harapan.</p></article>
