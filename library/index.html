@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06152e">
+<title>NamiRayDigitals Library</title>
+<style>
+:root{color-scheme:dark;--bg:#050d1d;--panel:#0b1c38;--line:#1b75b9;--cyan:#64eaff;--gold:#f4d58b;--muted:#b8c9df}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#17477c 0,#081a35 38%,var(--bg) 75%);color:#eef7ff;font:16px/1.6 system-ui,Segoe UI,sans-serif;min-height:100vh}
+.wrap{width:min(1120px,94%);margin:auto;padding:22px 0 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:800;letter-spacing:.04em;color:var(--cyan)}a{color:var(--cyan);text-decoration:none}.back{border:1px solid #3c8bc0;border-radius:12px;padding:9px 14px;background:#0b2446}
+.hero{text-align:center;padding:52px 18px 36px}.eyebrow{letter-spacing:.22em;color:var(--gold);font-size:12px}.hero h1{font-size:clamp(32px,6vw,60px);line-height:1.08;margin:12px 0;text-shadow:0 0 24px #29bfff77}.hero p{max-width:680px;margin:12px auto;color:#c5d8ed}.slogan{color:var(--gold);font-weight:700;letter-spacing:.08em}
+.search{display:block;width:min(620px,100%);margin:22px auto 0;padding:14px 17px;border-radius:12px;border:1px solid #337db4;background:#06152b;color:white;font:inherit;outline:none}.section-title{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:25px 0 13px}.section-title h2{margin:0;font-size:22px}.section-title small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{display:block;text-align:left;min-height:190px;padding:19px;border:1px solid #1b5688;border-radius:17px;background:linear-gradient(145deg,#102b50,#09172d 70%);color:inherit;box-shadow:inset 0 0 22px #1478b51a;cursor:pointer;transition:.2s}.card:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 0 20px #1aa9d544}.symbol{font-size:29px;color:var(--gold)}.card h3{margin:8px 0 5px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:13px}.tag{display:inline-block;margin-top:14px;border:1px solid #326c91;border-radius:99px;padding:3px 9px;color:#9ceaff;font-size:11px}
+.notice{margin-top:24px;border:1px solid #9b7c40;border-radius:14px;padding:15px 17px;background:#392b151c;color:#e8d8b4;font-size:13px}.footer{text-align:center;color:#7893ae;font-size:12px;margin-top:38px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:38px 8px 26px}}@media(max-width:480px){.grid{grid-template-columns:1fr}.card{min-height:150px}.top{align-items:flex-start}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">✦ NAMIRAYDIGITALS</div><a class="back" href="../studio.html">← Kembali ke Studio</a></header>
+<section class="hero"><div class="eyebrow">DIGITAL KNOWLEDGE ARCHIVE</div><h1>NamiRayDigitals<br>Library</h1><p>Ruang untuk menjelajahi sejarah, peradaban, mitologi, pemikiran, dan kisah-kisah yang membentuk dunia.</p><div class="slogan">CREATE • GENERATE • INSPIRE</div><input class="search" id="search" type="search" placeholder="Cari koleksi perpustakaan..." aria-label="Cari koleksi"></section>
+<div class="section-title"><h2>Jelajahi koleksi</h2><small id="count">8 koleksi awal</small></div>
+<section class="grid" id="collections">
+<button class="card" data-name="Sejarah Dunia" onclick="openCollection('Sejarah Dunia','Perjalanan umat manusia dari masa prasejarah, lahirnya kota, kerajaan, hingga dunia modern. Koleksi ini akan disusun dalam bab dan garis waktu.')"><span class="symbol">🌍</span><h3>Sejarah Dunia</h3><p>Perjalanan umat manusia lintas zaman dan benua.</p><span class="tag">Sejarah</span></button>
+<button class="card" data-name="Peradaban Kuno" onclick="openCollection('Peradaban Kuno','Mesopotamia, Mesir, Lembah Indus, Tiongkok kuno, Yunani, Romawi, dan peradaban awal lainnya.')"><span class="symbol">🏛️</span><h3>Peradaban Kuno</h3><p>Kota pertama, kebudayaan, kerajaan, dan warisan kuno.</p><span class="tag">Peradaban</span></button>
+<button class="card" data-name="Kerajaan & Kekaisaran" onclick="openCollection('Kerajaan & Kekaisaran','Sejarah kerajaan dan kekaisaran, dinasti, penguasa, diplomasi, ekspansi, serta perubahan kekuasaan.')"><span class="symbol">👑</span><h3>Kerajaan & Kekaisaran</h3><p>Dinasti, penguasa, wilayah, dan pergantian zaman.</p><span class="tag">Sejarah politik</span></button>
+<button class="card" data-name="Mitologi & Legenda" onclick="openCollection('Mitologi & Legenda','Kisah para dewa, makhluk legendaris, penciptaan dunia, dan tradisi lisan berbagai kebudayaan.')"><span class="symbol">🐉</span><h3>Mitologi & Legenda</h3><p>Kisah mitologis dari berbagai kebudayaan dunia.</p><span class="tag">Mitologi</span></button>
+<button class="card" data-name="Dunia Tolkien" onclick="openCollection('Dunia Tolkien','THE TOLKIEN LEGENDARIUM: dari Ainulindalë dan penciptaan Arda, para Valar, Zaman Pertama hingga Zaman Keempat, disajikan sebagai panduan dan narasi ulang orisinal.')"><span class="symbol">🧙</span><h3>Dunia Tolkien</h3><p>Arda, Middle-earth, bangsa, tokoh, dan empat zaman.</p><span class="tag">Legendarium</span></button>
+<button class="card" data-name="Sejarah Peperangan" onclick="openCollection('Sejarah Peperangan','Kajian sejarah konflik, strategi, dampak sosial, diplomasi, dan perubahan dunia tanpa glorifikasi kekerasan.')"><span class="symbol">⚔️</span><h3>Sejarah Peperangan</h3><p>Konflik, strategi, diplomasi, dan dampaknya.</p><span class="tag">Sejarah militer</span></button>
+<button class="card" data-name="Ilmu Pengetahuan & Teknologi" onclick="openCollection('Ilmu Pengetahuan & Teknologi','Perkembangan gagasan, penemuan, metode ilmiah, teknologi, dan tokoh yang mengubah kehidupan manusia.')"><span class="symbol">🔭</span><h3>Ilmu & Teknologi</h3><p>Penemuan dan gagasan yang mengubah peradaban.</p><span class="tag">Sains</span></button>
+<button class="card" data-name="Tokoh, Budaya & Filsafat" onclick="openCollection('Tokoh, Budaya & Filsafat','Biografi tokoh, sejarah budaya, seni, pemikiran, dan filsafat lintas masyarakat.')"><span class="symbol">📜</span><h3>Tokoh, Budaya & Filsafat</h3><p>Gagasan, karya, dan kehidupan tokoh berpengaruh.</p><span class="tag">Humaniora</span></button>
+</section>
+<section class="notice"><b>Catatan koleksi:</b> Perpustakaan ini akan dikembangkan bertahap. Setiap materi sejarah akan disusun dengan kronologi, bab, profil tokoh, peta bila relevan, serta rujukan bacaan. Untuk karya modern yang masih dilindungi hak cipta, isi disajikan sebagai rangkuman atau narasi ulang orisinal, bukan salinan lengkap.</section>
+<footer class="footer">NamiRayDigitals Library · Perpustakaan Pengetahuan Digital</footer>
+</main>
+<script>
+function openCollection(title,description){alert(title+'\n\n'+description+'\n\nKoleksi ini disiapkan sebagai ruang pengembangan materi.');}
+const search=document.getElementById('search'),cards=[...document.querySelectorAll('.card')],count=document.getElementById('count');
+search.addEventListener('input',()=>{const q=search.value.toLocaleLowerCase('id');let n=0;cards.forEach(c=>{const show=(c.dataset.name+' '+c.textContent).toLocaleLowerCase('id').includes(q);c.hidden=!show;if(show)n++});count.textContent=n+' koleksi ditampilkan'});
+</script></body></html>
