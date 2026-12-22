@@ -34,6 +34,7 @@
 </main>
 <script>
 function openCollection(title,description){alert(title+'\n\n'+description+'\n\nKoleksi ini disiapkan sebagai ruang pengembangan materi.');}
+if(new URLSearchParams(location.search).get('embed')==='1'){document.querySelector('.top').style.display='none';document.querySelector('.hero').style.paddingTop='24px';}
 const search=document.getElementById('search'),cards=[...document.querySelectorAll('.card')],count=document.getElementById('count');
 search.addEventListener('input',()=>{const q=search.value.toLocaleLowerCase('id');let n=0;cards.forEach(c=>{const show=(c.dataset.name+' '+c.textContent).toLocaleLowerCase('id').includes(q);c.hidden=!show;if(show)n++});count.textContent=n+' koleksi ditampilkan'});
 </script></body></html>
