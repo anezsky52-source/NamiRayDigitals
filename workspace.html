@@ -91,7 +91,7 @@ const installButton=document.getElementById('installApp');
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();nrdInstallPrompt=event;installButton.textContent='＋ Instal aplikasi';});
 installButton.addEventListener('click',async()=>{if(!nrdInstallPrompt){alert('Untuk memasang aplikasi: buka halaman ini langsung di Google Chrome, tekan ⋮ di kanan atas, lalu pilih Tambahkan ke layar utama atau Instal aplikasi. Jika pilihan belum ada, muat ulang halaman dan coba lagi.');return;}nrdInstallPrompt.prompt();await nrdInstallPrompt.userChoice;nrdInstallPrompt=null;installButton.hidden=true;});
 window.addEventListener('appinstalled',()=>{installButton.hidden=true;nrdInstallPrompt=null;});
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=20261223-password2',{scope:'./',updateViaCache:'none'}).catch(error=>console.warn('PWA service worker:',error)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=20261223-password3',{scope:'./',updateViaCache:'none'}).catch(error=>console.warn('PWA service worker:',error)));}
 const modules={
  studio:{title:'Custom Studio',desc:'Ruang kerja utama untuk produksi kreatif.',url:'./studio.html?embedded=1&v=20261220-nrdmenu1'},
  production:{title:'Production Studio 0.3.1',desc:'Perencanaan produksi dan alur kerja kreatif.',url:'./custom-studio/production/index.html?v=20261130-minami-auto2'},
@@ -112,7 +112,7 @@ document.getElementById('reload').addEventListener('click',()=>{loading.classLis
 document.getElementById('newTab').addEventListener('click',()=>window.open(modules[current].url,'_blank','noopener'));
 window.addEventListener('hashchange',()=>openModule(location.hash.slice(1),false));
 const NRD_PASSWORD_SHA256="70d75dbea78e46728d1418bed37a58f11e7a5c5deda5f20a70ff9ac19a0bfd7b";
-async function nrdPasswordMatches(value){const bytes=new TextEncoder().encode(value);const digest=await crypto.subtle.digest("SHA-256",bytes);const hex=[...new Uint8Array(digest)].map(v=>v.toString(16).padStart(2,"0")).join("");return hex===NRD_PASSWORD_SHA256;}
+async function nrdPasswordMatches(value){value=String(value).trim();const bytes=new TextEncoder().encode(value);const digest=await crypto.subtle.digest("SHA-256",bytes);const hex=[...new Uint8Array(digest)].map(v=>v.toString(16).padStart(2,"0")).join("");return hex===NRD_PASSWORD_SHA256;}
 const entry=document.getElementById('nrdWorkspaceGate'),entryForm=document.getElementById('nrdWorkspaceGateForm'),entryField=document.getElementById('nrdWorkspacePassword'),entryError=document.getElementById('nrdWorkspaceGateError'),workspaceLayout=document.getElementById('nrdWorkspaceLayout');
 function enterWorkspace(){entry.style.display='none';workspaceLayout.style.display='grid';openModule(location.hash.slice(1)||'studio',false)}
 const nrdForcePasswordEntry=new URLSearchParams(location.search).get('entry')==='1';if(sessionStorage.getItem('nrd_studio_access')==='ok'&&!nrdForcePasswordEntry){enterWorkspace()}
